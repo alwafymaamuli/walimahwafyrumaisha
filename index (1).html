@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Aqad &amp; Walimatul 'Ursy — Wafy &amp; Rumaisha</title>
+
+  <!-- Google Fonts: Aref Ruqaa (Arab Riq'ah), Great Vibes (Nama), Playfair Display & Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              DEFAULT: '#6A7858',
+              dark: '#566346',
+              deep: '#434E36',
+            },
+            blush: {
+              DEFAULT: '#EAC2B8',
+              soft: '#F9F0ED',
+            },
+            terracotta: {
+              DEFAULT: '#C07B6F',
+              dark: '#A46155',
+            },
+            tatreez: {
+              maroon: '#821B22',
+              black: '#1B1B1B',
+              cream: '#FAF4EA',
+            },
+          },
+          fontFamily: {
+            arabic: ['"Aref Ruqaa"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            body: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       LATAR BELAKANG SAGE GREEN + WATERMARK GEOMETRIS TATREEZ PALESTINA
+       Tipis, halus, minimalis, tanpa motif bunga.
+       ===================================================================== */
+    .tatreez-watermark-bg {
+      background-color: #6A7858;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='0.10' stroke-width='1'%3E%3Cpath d='M48 0 L96 48 L48 96 L0 48 Z'/%3E%3Cpath d='M48 16 L80 48 L48 80 L16 48 Z'/%3E%3Cpath d='M48 30 L66 48 L48 66 L30 48 Z'/%3E%3Cpath d='M48 38 L58 48 L48 58 L38 48 Z'/%3E%3Cpath d='M48 0 V10 M48 86 V96 M0 48 H10 M86 48 H96'/%3E%3Crect x='45.5' y='45.5' width='5' height='5' fill='%23FFFFFF' fill-opacity='0.09' stroke='none'/%3E%3Crect x='45.5' y='7' width='5' height='5' fill='%23FFFFFF' fill-opacity='0.07' stroke='none'/%3E%3Crect x='45.5' y='84' width='5' height='5' fill='%23FFFFFF' fill-opacity='0.07' stroke='none'/%3E%3Crect x='7' y='45.5' width='5' height='5' fill='%23FFFFFF' fill-opacity='0.07' stroke='none'/%3E%3Crect x='84' y='45.5' width='5' height='5' fill='%23FFFFFF' fill-opacity='0.07' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 88px 88px;
+      background-repeat: repeat;
+    }
+
+    /* =====================================================================
+       KARTU UTAMA BERBENTUK ARCH / KUBAH DENGAN BINGKAI DUSTY PINK (#EAC2B8)
+       ===================================================================== */
+    .arch-card-outer {
+      background-color: #FFFFFF;
+      border-top-left-radius: 50% 132px;
+      border-top-right-radius: 50% 132px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 22px 60px rgba(34, 42, 26, 0.28);
+      padding: 10px;
+    }
+
+    .arch-card-inner {
+      border: 1.5px solid #EAC2B8;
+      border-top-left-radius: 50% 124px;
+      border-top-right-radius: 50% 124px;
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+    }
+
+    @media (min-width: 640px) {
+      .arch-card-outer {
+        border-top-left-radius: 50% 210px;
+        border-top-right-radius: 50% 210px;
+        border-bottom-left-radius: 28px;
+        border-bottom-right-radius: 28px;
+        padding: 14px;
+      }
+
+      .arch-card-inner {
+        border-top-left-radius: 50% 198px;
+        border-top-right-radius: 50% 198px;
+        border-bottom-left-radius: 18px;
+        border-bottom-right-radius: 18px;
+      }
+    }
+
+    /* Kartu Sampul (Cover Modal) */
+    .cover-arch-outer {
+      background-color: #FFFFFF;
+      border-top-left-radius: 50% 108px;
+      border-top-right-radius: 50% 108px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 26px 65px rgba(28, 35, 21, 0.34);
+      padding: 9px;
+    }
+
+    .cover-arch-inner {
+      border: 1.5px solid #EAC2B8;
+      border-top-left-radius: 50% 100px;
+      border-top-right-radius: 50% 100px;
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+    }
+
+    @media (min-width: 640px) {
+      .cover-arch-outer {
+        border-top-left-radius: 50% 145px;
+        border-top-right-radius: 50% 145px;
+        padding: 12px;
+      }
+
+      .cover-arch-inner {
+        border-top-left-radius: 50% 135px;
+        border-top-right-radius: 50% 135px;
+      }
+    }
+
+    /* Transisi Penutupan Cover Modal */
+    #coverModal {
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.8s ease;
+    }
+
+    #coverModal.is-closed {
+      opacity: 0;
+      transform: translateY(-28px) scale(1.015);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Animasi Scroll Halus (Fade-in Up) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      #coverModal {
+        transition: none !important;
+      }
+    }
+
+    /* Putaran halus ikon musik saat diputar */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .spin-slow {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    /* Scrollbar tipis untuk daftar ucapan */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F6F1EE;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #D9B7AE;
+      border-radius: 999px;
+    }
+
+    /* Pastikan font Arab tidak terpotong di atas/bawah */
+    .arabic-text {
+      font-family: 'Aref Ruqaa', serif;
+      line-height: 2;
+      direction: rtl;
+    }
+
+    /* Pastikan angka countdown stabil */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Pilihan radio kehadiran kustom */
+    input[name="attendance"]:checked + label {
+      background-color: #566346;
+      border-color: #566346;
+      color: #FFFFFF;
+    }
+    input[name="attendance"][value="Tidak Hadir"]:checked + label {
+      background-color: #C07B6F;
+      border-color: #C07B6F;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+
+<body class="tatreez-watermark-bg font-body text-sage-deep antialiased overflow-hidden selection:bg-blush/60 selection:text-sage-deep">
+
+  <!-- =====================================================================
+       ELEMEN AUDIO MUSIK LATAR
+       ---------------------------------------------------------------------
+       PANDUAN PENGGUNAAN:
+       1. Simpan file MP3 lagu "Halaqah Cinta - Kang Abay" pada folder "audio"
+          sejajar dengan file index.html ini:
+            ├── index.html
+            └── audio/
+                └── halaqah-cinta-kang-abay.mp3
+       2. Atau ganti atribut src="..." di bawah ini dengan tautan (URL)
+          file MP3 langsung dari hosting / cloud storage Anda.
+       ===================================================================== -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="audio/halaqah-cinta-kang-abay.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- =====================================================================
+       HALAMAN SAMPUL / COVER MODAL (TAMPIL PENUH SAAT PERTAMA DIBUKA)
+       ===================================================================== -->
+  <div
+    id="coverModal"
+    class="fixed inset-0 z-50 tatreez-watermark-bg flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Sampul Undangan Pernikahan Wafy dan Rumaisha"
+  >
+    <div class="cover-arch-outer w-full max-w-[440px] my-auto">
+      <div class="cover-arch-inner px-6 sm:px-9 pt-16 sm:pt-20 pb-10 sm:pb-12 text-center flex flex-col items-center">
+
+        <!-- Kaligrafi Arab Bismillah (Aref Ruqaa) -->
+        <p class="arabic-text text-[23px] sm:text-[27px] text-sage-dark mb-4 tracking-normal">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
+
+        <!-- Judul Undangan -->
+        <p class="font-display text-[11px] sm:text-xs uppercase tracking-[0.22em] text-terracotta-dark font-medium mb-6 sm:mb-7">
+          Undangan Aqad &amp; Walimatul 'Ursy
+        </p>
+
+        <!-- Nama Panggilan & Ikon Dua Cincin Minimalis (Bersih tanpa ornamen Tatreez) -->
+        <div class="w-full flex flex-col items-center justify-center mb-6 sm:mb-7">
+          <div class="flex items-center justify-center gap-3 sm:gap-4 flex-wrap">
+            <span class="font-script text-[48px] sm:text-[58px] leading-[1.2] text-sage-dark px-1">
+              Wafy
+            </span>
+
+            <!-- Ikon Dua Cincin Minimalis Saling Bertaut -->
+            <svg
+              viewBox="0 0 44 26"
+              class="w-10 h-6 sm:w-11 sm:h-7 text-terracotta shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.55"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="16.5" cy="13" r="8.5" />
+              <circle cx="27.5" cy="13" r="8.5" />
+              <path
+                d="M19.4 5.01 A8.5 8.5 0 0 1 23.86 8.75"
+                stroke="#FFFFFF"
+                stroke-width="3.6"
+              />
+              <path d="M19.4 5.01 A8.5 8.5 0 0 1 23.86 8.75" />
+            </svg>
+
+            <span class="font-script text-[48px] sm:text-[58px] leading-[1.2] text-sage-dark px-1">
+              Rumaisha
+            </span>
+          </div>
+        </div>
+
+        <!-- Pemisah Tipis Bermotif Muqass Gaza Minimalis (1 garis pendek) -->
+        <div
+          class="muqass-divider w-full flex justify-center mb-7 sm:mb-8"
+          data-variant="compact"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Badge Kepada Yang Terhormat (Blush Peach #EAC2B8, baca ?to=Nama+Tamu) -->
+        <div class="w-full max-w-[300px] bg-blush rounded-xl px-5 py-4 mb-7 sm:mb-8 border border-terracotta/20">
+          <p class="font-display text-[11px] tracking-[0.14em] uppercase text-[#5A3932] mb-1.5">
+            Kepada Yang Terhormat:
+          </p>
+          <p
+            id="guestNameBadge"
+            class="font-display font-semibold text-lg sm:text-[19px] text-sage-deep break-words leading-snug"
+          >
+            Tamu Undangan
+          </p>
+        </div>
+
+        <!-- Tombol Buka Undangan -->
+        <button
+          id="openInvitationBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-sage-dark hover:bg-sage-deep active:scale-[0.98] text-white font-display text-xs sm:text-[13px] tracking-[0.16em] uppercase transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blush focus:ring-offset-2"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            class="w-4 h-4 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z" />
+            <path d="m4.5 7 7.5 5.5L19.5 7" />
+          </svg>
+          <span>Buka Undangan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       HALAMAN UTAMA / ISI UNDANGAN
+       ===================================================================== -->
+  <main id="mainContent" class="min-h-screen px-3 py-6 sm:px-6 sm:py-10 md:py-14 flex justify-center">
+    <article class="arch-card-outer w-full max-w-[760px]">
+      <div class="arch-card-inner px-5 sm:px-10 md:px-14 pt-20 sm:pt-28 md:pt-32 pb-16 sm:pb-20 text-center">
+
+        <!-- ===============================================================
+             SEGMEN 1 — PEMBUKA
+             =============================================================== -->
+        <section id="pembuka" class="reveal flex flex-col items-center">
+          <p class="arabic-text text-[26px] sm:text-[32px] md:text-[36px] text-sage-dark mb-3">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </p>
+          <p class="arabic-text text-[20px] sm:text-[24px] md:text-[27px] text-terracotta-dark mb-8 sm:mb-9">
+            السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
+          </p>
+
+          <h1 class="font-display font-semibold text-2xl sm:text-3xl md:text-[34px] text-sage-dark leading-tight tracking-wide mb-5">
+            Undangan Aqad &amp; Walimatul 'Ursy
+          </h1>
+
+          <p class="max-w-[540px] font-body text-[19px] sm:text-[21px] leading-[1.7] text-sage-deep/90">
+            Dengan memohon rahmat dan ridha Allah SWT, kami mengundang
+            Bapak/Ibu/Saudara/i untuk hadir pada pernikahan putra putri kami:
+          </p>
+        </section>
+
+        <!-- Pembatas Segmen: Tatreez Muqass (Gaza) Tebal -->
+        <div class="reveal my-11 sm:my-14 flex justify-center">
+          <div class="muqass-divider w-full flex justify-center" data-variant="bold" aria-hidden="true"></div>
+        </div>
+
+        <!-- ===============================================================
+             SEGMEN 2 — AYAT PERNIKAHAN (TANPA TULISAN ARAB)
+             =============================================================== -->
+        <section id="ayat" class="reveal flex flex-col items-center">
+          <blockquote class="max-w-[580px] font-body italic text-[19px] sm:text-[22px] leading-[1.85] text-sage-deep mb-5">
+            &ldquo;Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan
+            pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung
+            dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa
+            kasih dan sayang. Sungguh, pada yang demikian itu benar-benar
+            terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.&rdquo;
+          </blockquote>
+          <p class="font-display text-sm sm:text-[15px] tracking-[0.16em] uppercase text-terracotta-dark font-medium">
+            &mdash; QS. Ar-Rum: 21 &mdash;
+          </p>
+        </section>
+
+        <!-- Pembatas Segmen: Tatreez Muqass (Gaza) Tebal -->
+        <div class="reveal my-11 sm:my-14 flex justify-center">
+          <div class="muqass-divider w-full flex justify-center" data-variant="bold" aria-hidden="true"></div>
+        </div>
+
+        <!-- ===============================================================
+             SEGMEN 3 — PROFIL MEMPELAI
+             (Bersih, lapang, tanpa ornamen di dalam kotak nama maupun di sekitar "&")
+             =============================================================== -->
+        <section id="mempelai" class="reveal">
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-7 md:gap-8">
+            <!-- Mempelai Pria -->
+            <div class="py-2 text-center">
+              <h2 class="font-display font-semibold text-[23px] sm:text-[25px] text-sage-dark leading-snug mb-3">
+                Safirulhaq Al Wafy Ma'muli
+              </h2>
+              <p class="font-body text-[18px] sm:text-[19px] leading-relaxed text-sage-deep/90 mb-2">
+                Putra Dari Bapak Abdul Ghofar Ismail<br />
+                dan Ibu Khusnani Hayati
+              </p>
+              <p class="font-display italic text-[15px] sm:text-base text-terracotta-dark tracking-wider">
+                ~ Solo ~
+              </p>
+            </div>
+
+            <!-- Simbol Tengah "&" Polos & Elegan Tanpa Ornamen Apa Pun -->
+            <div class="py-1 md:px-2 flex items-center justify-center">
+              <span class="font-display italic text-5xl sm:text-6xl leading-none text-terracotta select-none">
+                &amp;
+              </span>
+            </div>
+
+            <!-- Mempelai Wanita -->
+            <div class="py-2 text-center">
+              <h2 class="font-display font-semibold text-[23px] sm:text-[25px] text-sage-dark leading-snug mb-3">
+                Ar-Rumaisha Hamnah
+              </h2>
+              <p class="font-body text-[18px] sm:text-[19px] leading-relaxed text-sage-deep/90 mb-2">
+                Putri Dari Bapak Marmo<br />
+                dan Ibu Mariatun
+              </p>
+              <p class="font-display italic text-[15px] sm:text-base text-terracotta-dark tracking-wider">
+                ~ Nganjuk ~
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pembatas Segmen: Tatreez Muqass (Gaza) Tebal -->
+        <div class="reveal my-11 sm:my-14 flex justify-center">
+          <div class="muqass-divider w-full flex justify-center" data-variant="bold" aria-hidden="true"></div>
+        </div>
+
+        <!-- ===============================================================
+             SEGMEN 4 — HITUNG MUNDUR (COUNTDOWN TIMER)
+             Target: 31 Januari 2027 pukul 08.30 WIB (+07:00)
+             =============================================================== -->
+        <section id="hitung-mundur" class="reveal flex flex-col items-center">
+          <h2 class="font-display font-semibold text-xl sm:text-2xl text-sage-dark tracking-wide mb-7">
+            Menghitung Hari Bahagia
+          </h2>
+
+          <div
+            id="countdownGrid"
+            class="grid grid-cols-4 gap-2.5 sm:gap-4 w-full max-w-[460px]"
+            aria-live="polite"
+          >
+            <div class="rounded-2xl border border-blush bg-blush-soft/50 px-2 py-4 sm:py-5">
+              <span id="cdDays" class="block font-display font-semibold text-2xl sm:text-4xl text-sage-dark tabular-nums leading-none mb-1.5">
+                00
+              </span>
+              <span class="block font-display text-[10px] sm:text-xs uppercase tracking-[0.16em] text-terracotta-dark">
+                Hari
+              </span>
+            </div>
+
+            <div class="rounded-2xl border border-blush bg-blush-soft/50 px-2 py-4 sm:py-5">
+              <span id="cdHours" class="block font-display font-semibold text-2xl sm:text-4xl text-sage-dark tabular-nums leading-none mb-1.5">
+                00
+              </span>
+              <span class="block font-display text-[10px] sm:text-xs uppercase tracking-[0.16em] text-terracotta-dark">
+                Jam
+              </span>
+            </div>
+
+            <div class="rounded-2xl border border-blush bg-blush-soft/50 px-2 py-4 sm:py-5">
+              <span id="cdMinutes" class="block font-display font-semibold text-2xl sm:text-4xl text-sage-dark tabular-nums leading-none mb-1.5">
+                00
+              </span>
+              <span class="block font-display text-[10px] sm:text-xs uppercase tracking-[0.16em] text-terracotta-dark">
+                Menit
+              </span>
+            </div>
+
+            <div class="rounded-2xl border border-blush bg-blush-soft/50 px-2 py-4 sm:py-5">
+              <span id="cdSeconds" class="block font-display font-semibold text-2xl sm:text-4xl text-sage-dark tabular-nums leading-none mb-1.5">
+                00
+              </span>
+              <span class="block font-display text-[10px] sm:text-xs uppercase tracking-[0.16em] text-terracotta-dark">
+                Detik
+              </span>
+            </div>
+          </div>
+
+          <p id="countdownNote" class="hidden mt-4 font-body italic text-lg text-terracotta-dark">
+            Acara telah berlangsung. Terima kasih atas doa restu Anda.
+          </p>
+        </section>
+
+        <!-- Pembatas Segmen: Tatreez Muqass (Gaza) Tebal -->
+        <div class="reveal my-11 sm:my-14 flex justify-center">
+          <div class="muqass-divider w-full flex justify-center" data-variant="bold" aria-hidden="true"></div>
+        </div>
+
+        <!-- ===============================================================
+             SEGMEN 5 — DETAIL ACARA
+             =============================================================== -->
+        <section id="acara" class="reveal flex flex-col items-center">
+          <p class="font-body text-[19px] sm:text-[21px] text-sage-deep/90 mb-7">
+            Yang akan dilaksanakan pada:
+          </p>
+
+          <!-- Hari / Tanggal: Ahad | 31 | Januari | 2027 -->
+          <div class="w-full max-w-[520px] border-y border-blush py-5 px-2 mb-7">
+            <div class="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-5 gap-y-1 font-display text-sage-dark">
+              <span class="text-base sm:text-xl font-medium tracking-wider uppercase">Ahad</span>
+              <span class="text-blush font-light text-2xl select-none" aria-hidden="true">|</span>
+              <span class="text-3xl sm:text-4xl font-bold text-terracotta-dark leading-none tabular-nums">31</span>
+              <span class="text-blush font-light text-2xl select-none" aria-hidden="true">|</span>
+              <span class="text-base sm:text-xl font-medium tracking-wider uppercase">Januari</span>
+              <span class="text-blush font-light text-2xl select-none" aria-hidden="true">|</span>
+              <span class="text-base sm:text-xl font-medium tracking-wider tabular-nums">2027</span>
+            </div>
+          </div>
+
+          <!-- Waktu -->
+          <p class="font-display font-semibold text-lg sm:text-xl text-sage-dark tracking-wide mb-6">
+            Pukul : 08.30 - 12.00 WIB
+          </p>
+
+          <!-- Tempat -->
+          <div class="max-w-[490px] mb-8">
+            <p class="font-display font-semibold text-lg sm:text-[19px] text-sage-dark mb-1.5">
+              Kediaman mempelai wanita.
+            </p>
+            <p class="font-body text-[19px] sm:text-[20px] leading-relaxed text-sage-deep/90">
+              Dsn. Dawuhan, RT.5/RW.3, Ds. Mancon, Kec. Wilangan, Kab. Nganjuk, Jawa Timur.
+            </p>
+          </div>
+
+          <!-- Tombol Google Maps & Google Calendar -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 w-full sm:w-auto">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Dsn.+Dawuhan,+RT.5%2FRW.3,+Ds.+Mancon,+Kec.+Wilangan,+Kab.+Nganjuk,+Jawa+Timur"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-sage-dark hover:bg-sage-deep text-white font-display text-xs sm:text-[13px] tracking-[0.12em] uppercase transition-colors duration-300 shadow-sm"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-4 h-4 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span>Buka di Google Maps</span>
+            </a>
+
+            <a
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Aqad+%26+Walimatul+%27Ursy+Wafy+%26+Rumaisha&dates=20270131T013000Z/20270131T050000Z&details=Undangan+Aqad+%26+Walimatul+%27Ursy+Safirulhaq+Al+Wafy+Ma%27muli+%26+Ar-Rumaisha+Hamnah.&location=Dsn.+Dawuhan,+RT.5/RW.3,+Ds.+Mancon,+Kec.+Wilangan,+Kab.+Nganjuk,+Jawa+Timur"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-display text-xs sm:text-[13px] tracking-[0.12em] uppercase transition-colors duration-300 shadow-sm"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-4 h-4 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M16 3v4M8 3v4M3 10h18" />
+              </svg>
+              <span>Simpan ke Kalender</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Pembatas Segmen: Tatreez Muqass (Gaza) Tebal -->
+        <div class="reveal my-11 sm:my-14 flex justify-center">
+          <div class="muqass-divider w-full flex justify-center" data-variant="bold" aria-hidden="true"></div>
+        </div>
+
+        <!-- ===============================================================
+             SEGMEN 6 — BUKU TAMU / UCAPAN & RSVP (localStorage)
+             =============================================================== -->
+        <section id="rsvp" class="reveal w-full max-w-[560px] mx-auto">
+          <h2 class="font-display font-semibold text-xl sm:text-2xl text-sage-dark tracking-wide mb-2">
+            Buku Tamu &amp; RSVP
+          </h2>
+          <p class="font-body text-[18px] sm:text-[19px] text-sage-deep/85 mb-6">
+            Kirimkan konfirmasi kehadiran serta doa terbaik untuk kedua mempelai.
+          </p>
+
+          <!-- Form Ucapan & RSVP -->
+          <form id="rsvpForm" class="text-left space-y-4 mb-8" novalidate>
+            <div>
+              <label
+                for="rsvpName"
+                class="block font-display text-xs uppercase tracking-[0.14em] text-sage-dark mb-1.5"
+              >
+                Nama
+              </label>
+              <input
+                id="rsvpName"
+                name="name"
+                type="text"
+                required
+                maxlength="80"
+                placeholder="Tuliskan nama lengkap Anda"
+                class="w-full rounded-xl border border-blush bg-white px-4 py-3 font-body text-lg text-sage-deep placeholder:text-sage-deep/40 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-blush/50 transition"
+              />
+            </div>
+
+            <div>
+              <span class="block font-display text-xs uppercase tracking-[0.14em] text-sage-dark mb-2">
+                Konfirmasi Kehadiran
+              </span>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <input
+                    id="attendingYes"
+                    type="radio"
+                    name="attendance"
+                    value="Hadir"
+                    class="sr-only"
+                    checked
+                  />
+                  <label
+                    for="attendingYes"
+                    class="block w-full text-center cursor-pointer rounded-xl border border-blush px-4 py-2.5 font-display text-sm tracking-wide text-sage-dark transition hover:border-sage-dark"
+                  >
+                    Hadir
+                  </label>
+                </div>
+
+                <div>
+                  <input
+                    id="attendingNo"
+                    type="radio"
+                    name="attendance"
+                    value="Tidak Hadir"
+                    class="sr-only"
+                  />
+                  <label
+                    for="attendingNo"
+                    class="block w-full text-center cursor-pointer rounded-xl border border-blush px-4 py-2.5 font-display text-sm tracking-wide text-terracotta-dark transition hover:border-terracotta"
+                  >
+                    Tidak Hadir
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="rsvpMessage"
+                class="block font-display text-xs uppercase tracking-[0.14em] text-sage-dark mb-1.5"
+              >
+                Ucapan / Doa
+              </label>
+              <textarea
+                id="rsvpMessage"
+                name="message"
+                rows="3"
+                required
+                maxlength="500"
+                placeholder="Tuliskan ucapan dan doa restu untuk kedua mempelai..."
+                class="w-full rounded-xl border border-blush bg-white px-4 py-3 font-body text-lg text-sage-deep placeholder:text-sage-deep/40 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-blush/50 transition resize-y"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-sage-dark hover:bg-sage-deep active:scale-[0.99] text-white font-display text-xs sm:text-[13px] tracking-[0.15em] uppercase transition-all duration-300 shadow-sm"
+              >
+                Kirim Ucapan
+              </button>
+
+              <p id="rsvpFeedback" class="hidden font-body text-base italic text-sage-dark" role="status"></p>
+            </div>
+          </form>
+
+          <!-- Ringkasan Kehadiran -->
+          <div class="flex items-center justify-center gap-4 mb-5">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-sage-dark/10 px-3.5 py-1 font-display text-xs tracking-wide text-sage-dark">
+              <strong id="countHadir" class="tabular-nums">0</strong> Hadir
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-blush/55 px-3.5 py-1 font-display text-xs tracking-wide text-[#5A3932]">
+              <strong id="countTidakHadir" class="tabular-nums">0</strong> Tidak Hadir
+            </span>
+          </div>
+
+          <!-- Daftar Ucapan -->
+          <div
+            id="wishesList"
+            class="custom-scroll text-left max-h-[360px] overflow-y-auto space-y-3 pr-1"
+            aria-label="Daftar ucapan dan doa"
+          ></div>
+        </section>
+
+        <!-- Pembatas Segmen: Tatreez Muqass (Gaza) Tebal -->
+        <div class="reveal my-11 sm:my-14 flex justify-center">
+          <div class="muqass-divider w-full flex justify-center" data-variant="bold" aria-hidden="true"></div>
+        </div>
+
+        <!-- ===============================================================
+             SEGMEN 7 — PENUTUP
+             =============================================================== -->
+        <section id="penutup" class="reveal flex flex-col items-center pb-2">
+          <p class="max-w-[540px] font-body text-[19px] sm:text-[21px] leading-[1.75] text-sage-deep/90 mb-8">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga
+            apabila Bapak/Ibu/Saudara berkenan hadir pada acara ini.
+          </p>
+
+          <p class="font-script text-[46px] sm:text-[58px] leading-[1.35] text-sage-dark px-2">
+            Wafy &amp; Rumaisha
+          </p>
+        </section>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- =====================================================================
+       TOMBOL MENGAMBANG (FLOATING BUTTON) KONTROL MUSIK LATAR
+       ===================================================================== -->
+  <div
+    id="musicControlWrap"
+    class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5"
+  >
+    <!-- Label / Tooltip Judul Lagu -->
+    <div
+      id="musicTooltip"
+      class="bg-white/95 backdrop-blur-sm border border-blush text-sage-dark rounded-full px-3.5 py-1.5 shadow-md font-display text-[11px] sm:text-xs tracking-wide whitespace-nowrap transition-all duration-300"
+    >
+      Halaqah Cinta - Kang Abay
+    </div>
+
+    <!-- Tombol Bulat Play / Pause -->
+    <button
+      id="musicToggleBtn"
+      type="button"
+      aria-label="Putar atau jeda musik Halaqah Cinta - Kang Abay"
+      aria-pressed="false"
+      title="Halaqah Cinta - Kang Abay"
+      class="w-12 h-12 rounded-full bg-sage-dark hover:bg-sage-deep text-white border-2 border-blush shadow-lg flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blush focus:ring-offset-2 shrink-0"
+    >
+      <!-- Ikon Play (saat dijeda) -->
+      <svg
+        id="iconPlay"
+        viewBox="0 0 24 24"
+        class="w-5 h-5 translate-x-[1px]"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M8 5.5v13l10.5-6.5L8 5.5Z" />
+      </svg>
+
+      <!-- Ikon Pause / Disk (saat diputar) -->
+      <svg
+        id="iconPause"
+        viewBox="0 0 24 24"
+        class="w-5 h-5 hidden"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <rect x="6.5" y="5" width="4" height="14" rx="1" />
+        <rect x="13.5" y="5" width="4" height="14" rx="1" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT MURNI — INTERAKTIVITAS & KOMPONEN SVG TATREEZ MUQASS
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. GENERATOR ORNAMEN SVG INLINE: TATREEZ MUQASS (THE SCISSORS) GAZA
+            Gaya tusuk silang (cross-stitch / pixel-grid tajam) menggunakan
+            warna merah tua/maroon (#821B22), hitam/charcoal (#1B1B1B), dan
+            aksen titik putih/krem (#FAF4EA).
+            Dirender langsung dengan path SVG murni agar tajam di semua layar
+            dan 100% kompatibel di semua browser & webview.
+         ------------------------------------------------------------------- */
+      function buildCrossStitchSVG(cols, rows, grid, maxWidthClass) {
+        const cell = 10;
+        const inset = 0.35;
+        const size = cell - inset * 2;
+        const p1 = 1.65;
+        const p2 = cell - p1 * 2;
+
+        let pathK = '';
+        let pathM = '';
+        let pathW = '';
+        let stitchK = '';
+        let stitchM = '';
+        let stitchW = '';
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const ch = grid[r][c];
+            if (!ch) continue;
+            const x = c * cell;
+            const y = r * cell;
+            const rectPath = `M${(x + inset).toFixed(2)} ${(y + inset).toFixed(2)}h${size.toFixed(2)}v${size.toFixed(2)}h-${size.toFixed(2)}z`;
+            const crossPath = `M${(x + p1).toFixed(2)} ${(y + p1).toFixed(2)}l${p2.toFixed(2)} ${p2.toFixed(2)}m0 -${p2.toFixed(2)}l-${p2.toFixed(2)} ${p2.toFixed(2)}`;
+
+            if (ch === 'K') {
+              pathK += rectPath;
+              stitchK += crossPath;
+            } else if (ch === 'M') {
+              pathM += rectPath;
+              stitchM += crossPath;
+            } else if (ch === 'W') {
+              pathW += rectPath;
+              stitchW += crossPath;
+            }
+          }
+        }
+
+        return (
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${cols * cell} ${rows * cell}" ` +
+          `class="${maxWidthClass}" shape-rendering="geometricPrecision" aria-hidden="true">` +
+          `<path d="${pathK}" fill="#1B1B1B"/>` +
+          `<path d="${pathM}" fill="#821B22"/>` +
+          `<path d="${pathW}" fill="#FAF4EA"/>` +
+          `<path d="${stitchK}" stroke="#444444" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.52" fill="none"/>` +
+          `<path d="${stitchM}" stroke="#4A0B10" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.48" fill="none"/>` +
+          `<path d="${stitchW}" stroke="#C9BAA5" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.55" fill="none"/>` +
+          `</svg>`
+        );
+      }
+
+      // Motif Muqass Tebal Antar-Segmen (145 x 17 grid, simetris kiri-kanan & atas-bawah)
+      function createBoldMuqassSVG() {
+        const cols = 145;
+        const rows = 17;
+        const grid = Array.from({ length: rows }, () => Array(cols).fill(null));
+
+        // 1. Garis zigzag tebal diagonal (mulai col=4 tengah, berakhir col=140 tengah)
+        for (let c = 4; c <= 140; c++) {
+          const p = c % 16;
+          const sy = p <= 8 ? 12 - p : p - 4; // 4 (puncak) .. 12 (lembah), tengah = 8
+          for (let r = 0; r < rows; r++) {
+            const d = Math.abs(r - sy);
+            if (d === 3) {
+              grid[r][c] = 'K';
+            } else if (d === 1 || d === 2) {
+              grid[r][c] = 'M';
+            } else if (d === 0) {
+              grid[r][c] = c % 2 === 0 ? 'W' : 'M';
+            }
+          }
+        }
+
+        // 2. Ujung runcing simetris kiri & kanan
+        const leftCap = [
+          [3, 2],
+          [2, 1],
+          [1, 0],
+        ];
+        leftCap.forEach(([c, span]) => {
+          for (let d = -span; d <= span; d++) {
+            grid[8 + d][c] = Math.abs(d) === span ? 'K' : 'M';
+          }
+        });
+        const rightCap = [
+          [141, 2],
+          [142, 1],
+          [143, 0],
+        ];
+        rightCap.forEach(([c, span]) => {
+          for (let d = -span; d <= span; d++) {
+            grid[8 + d][c] = Math.abs(d) === span ? 'K' : 'M';
+          }
+        });
+
+        // 3. Motif belah ketupat kecil di lekukan atas (maroon isi, tepi hitam, inti krem)
+        for (let cx = 16; cx <= 128; cx += 16) {
+          const cy = 3;
+          for (let r = cy - 3; r <= cy + 3; r++) {
+            for (let c = cx - 3; c <= cx + 3; c++) {
+              const dist = Math.abs(c - cx) + Math.abs(r - cy);
+              if (dist === 3) grid[r][c] = 'K';
+              else if (dist === 1 || dist === 2) grid[r][c] = 'M';
+              else if (dist === 0) grid[r][c] = 'W';
+            }
+          }
+        }
+
+        // 4. Motif belah ketupat kecil di lekukan bawah (hitam isi, tepi maroon, inti krem)
+        for (let cx = 8; cx <= 136; cx += 16) {
+          const cy = 13;
+          for (let r = cy - 3; r <= cy + 3; r++) {
+            for (let c = cx - 3; c <= cx + 3; c++) {
+              const dist = Math.abs(c - cx) + Math.abs(r - cy);
+              if (dist === 3) grid[r][c] = 'M';
+              else if (dist === 1 || dist === 2) grid[r][c] = 'K';
+              else if (dist === 0) grid[r][c] = 'W';
+            }
+          }
+        }
+
+        return buildCrossStitchSVG(cols, rows, grid, 'w-full max-w-[490px] h-auto block');
+      }
+
+      // Motif Muqass Ringkas Minimalis untuk Halaman Sampul (65 x 11 grid)
+      function createCompactMuqassSVG() {
+        const cols = 65;
+        const rows = 11;
+        const grid = Array.from({ length: rows }, () => Array(cols).fill(null));
+
+        for (let c = 2; c <= 62; c++) {
+          const p = c % 8;
+          const sy = p <= 4 ? 7 - p : p - 1; // 3 (puncak) .. 7 (lembah), tengah = 5
+          grid[sy][c] = 'M';
+          grid[sy - 1][c] = 'K';
+          grid[sy + 1][c] = 'K';
+        }
+        grid[5][1] = 'K';
+        grid[5][63] = 'K';
+
+        // Belah ketupat mikro di lekukan atas
+        for (let cx = 8; cx <= 56; cx += 8) {
+          const cy = 1;
+          for (let r = cy - 1; r <= cy + 1; r++) {
+            for (let c = cx - 1; c <= cx + 1; c++) {
+              const dist = Math.abs(c - cx) + Math.abs(r - cy);
+              if (dist === 1) grid[r][c] = 'K';
+              else if (dist === 0) grid[r][c] = 'M';
+            }
+          }
+        }
+
+        // Belah ketupat mikro di lekukan bawah
+        for (let cx = 4; cx <= 60; cx += 8) {
+          const cy = 9;
+          for (let r = cy - 1; r <= cy + 1; r++) {
+            for (let c = cx - 1; c <= cx + 1; c++) {
+              const dist = Math.abs(c - cx) + Math.abs(r - cy);
+              if (dist === 1) grid[r][c] = 'M';
+              else if (dist === 0) grid[r][c] = 'K';
+            }
+          }
+        }
+
+        return buildCrossStitchSVG(cols, rows, grid, 'w-full max-w-[215px] h-auto block');
+      }
+
+      const boldMarkup = createBoldMuqassSVG();
+      const compactMarkup = createCompactMuqassSVG();
+
+      document.querySelectorAll('.muqass-divider').forEach((el) => {
+        el.innerHTML = el.dataset.variant === 'compact' ? compactMarkup : boldMarkup;
+      });
+
+      /* -------------------------------------------------------------------
+         2. BACA PARAMETER URL (?to=Nama+Tamu) UNTUK BADGE TAMU
+         ------------------------------------------------------------------- */
+      const urlParams = new URLSearchParams(window.location.search);
+      const rawGuest = urlParams.get('to');
+      const guestName = rawGuest && rawGuest.trim() ? rawGuest.trim() : 'Tamu Undangan';
+
+      const guestNameBadge = document.getElementById('guestNameBadge');
+      const rsvpNameInput = document.getElementById('rsvpName');
+      guestNameBadge.textContent = guestName;
+
+      // Isi otomatis kolom nama RSVP jika tamu datang dari tautan khusus ?to=
+      if (rawGuest && rawGuest.trim()) {
+        rsvpNameInput.value = guestName;
+      }
+
+      /* -------------------------------------------------------------------
+         3. MUSIK LATAR & TOMBOL MENGAMBANG (AMAN DARI ERROR FILE BELUM ADA)
+         ------------------------------------------------------------------- */
+      const bgMusic = document.getElementById('bgMusic');
+      const musicToggleBtn = document.getElementById('musicToggleBtn');
+      const musicTooltip = document.getElementById('musicTooltip');
+      const iconPlay = document.getElementById('iconPlay');
+      const iconPause = document.getElementById('iconPause');
+
+      const DEFAULT_SONG_LABEL = 'Halaqah Cinta - Kang Abay';
+      let isPlaying = false;
+      let audioUnavailable = false;
+      let tooltipTimer = null;
+
+      function updateMusicUI(playing) {
+        isPlaying = playing;
+        musicToggleBtn.setAttribute('aria-pressed', String(playing));
+        if (playing) {
+          iconPlay.classList.add('hidden');
+          iconPause.classList.remove('hidden');
+          musicToggleBtn.classList.add('bg-terracotta', 'hover:bg-terracotta-dark');
+          musicToggleBtn.classList.remove('bg-sage-dark', 'hover:bg-sage-deep');
+        } else {
+          iconPlay.classList.remove('hidden');
+          iconPause.classList.add('hidden');
+          musicToggleBtn.classList.remove('bg-terracotta', 'hover:bg-terracotta-dark');
+          musicToggleBtn.classList.add('bg-sage-dark', 'hover:bg-sage-deep');
+        }
+      }
+
+      function showTempTooltip(text) {
+        musicTooltip.textContent = text;
+        clearTimeout(tooltipTimer);
+        tooltipTimer = setTimeout(() => {
+          musicTooltip.textContent = DEFAULT_SONG_LABEL;
+        }, 3200);
+      }
+
+      const audioSource = bgMusic.querySelector('source');
+      if (audioSource) {
+        audioSource.addEventListener('error', () => {
+          audioUnavailable = true;
+        });
+      }
+      bgMusic.addEventListener('error', () => {
+        audioUnavailable = true;
+        updateMusicUI(false);
+      });
+      bgMusic.addEventListener('play', () => updateMusicUI(true));
+      bgMusic.addEventListener('pause', () => updateMusicUI(false));
+
+      async function playAudioSafely() {
+        try {
+          if (audioUnavailable) {
+            updateMusicUI(false);
+            return;
+          }
+          const playPromise = bgMusic.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            await playPromise;
+          }
+          updateMusicUI(true);
+        } catch (err) {
+          // Menangani kondisi autoplay diblokir atau file MP3 belum diletakkan pengguna
+          updateMusicUI(false);
+        }
+      }
+
+      async function toggleMusic() {
+        try {
+          if (!isPlaying) {
+            if (audioUnavailable) {
+              showTempTooltip('Letakkan MP3 di audio/halaqah-cinta-kang-abay.mp3');
+              return;
+            }
+            const playPromise = bgMusic.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+              await playPromise;
+            }
+            updateMusicUI(true);
+            musicTooltip.textContent = DEFAULT_SONG_LABEL;
+          } else {
+            bgMusic.pause();
+            updateMusicUI(false);
+          }
+        } catch (err) {
+          updateMusicUI(false);
+          showTempTooltip('Letakkan MP3 di audio/halaqah-cinta-kang-abay.mp3');
+        }
+      }
+
+      musicToggleBtn.addEventListener('click', toggleMusic);
+
+      /* -------------------------------------------------------------------
+         4. ANIMASI SCROLL HALUS (INTERSECTION OBSERVER)
+         ------------------------------------------------------------------- */
+      let observerInitialized = false;
+
+      function initScrollAnimations() {
+        if (observerInitialized) return;
+        observerInitialized = true;
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const prefersReduced =
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+          revealElements.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+
+        revealElements.forEach((el) => observer.observe(el));
+      }
+
+      /* -------------------------------------------------------------------
+         5. TUTUP HALAMAN SAMPUL & PUTAR MUSIK
+         ------------------------------------------------------------------- */
+      const coverModal = document.getElementById('coverModal');
+      const openInvitationBtn = document.getElementById('openInvitationBtn');
+
+      openInvitationBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        coverModal.classList.add('is-closed');
+        document.body.classList.remove('overflow-hidden');
+
+        // Mulai animasi reveal setelah sampul dibuka
+        setTimeout(() => {
+          initScrollAnimations();
+        }, 180);
+
+        // Langsung putar musik latar dengan penanganan error ringan
+        playAudioSafely();
+      });
+
+      /* -------------------------------------------------------------------
+         6. HITUNG MUNDUR REAL-TIME (31 JANUARI 2027 PUKUL 08.30 WIB)
+         ------------------------------------------------------------------- */
+      const targetTime = new Date('2027-01-31T08:30:00+07:00').getTime();
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const countdownNote = document.getElementById('countdownNote');
+
+      function pad2(num) {
+        return String(num).padStart(2, '0');
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        if (diff <= 0) {
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMinutes.textContent = '00';
+          cdSeconds.textContent = '00';
+          countdownNote.classList.remove('hidden');
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        cdDays.textContent = days >= 100 ? String(days) : pad2(days);
+        cdHours.textContent = pad2(hours);
+        cdMinutes.textContent = pad2(minutes);
+        cdSeconds.textContent = pad2(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* -------------------------------------------------------------------
+         7. BUKU TAMU / UCAPAN & RSVP (FRONTEND localStorage)
+         ------------------------------------------------------------------- */
+      const STORAGE_KEY = 'wafy_rumaisha_rsvp_v1';
+      const rsvpForm = document.getElementById('rsvpForm');
+      const rsvpMessageInput = document.getElementById('rsvpMessage');
+      const rsvpFeedback = document.getElementById('rsvpFeedback');
+      const wishesList = document.getElementById('wishesList');
+      const countHadir = document.getElementById('countHadir');
+      const countTidakHadir = document.getElementById('countTidakHadir');
+
+      function loadWishes() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveWishes(wishes) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+        } catch (err) {
+          // Abaikan jika penyimpanan browser penuh / diblokir mode privat
+        }
+      }
+
+      function formatWaktu(isoString) {
+        try {
+          const d = new Date(isoString);
+          return d.toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function renderWishes() {
+        const wishes = loadWishes();
+        let hadir = 0;
+        let tidakHadir = 0;
+
+        wishesList.innerHTML = '';
+
+        wishes.forEach((item) => {
+          if (item.attendance === 'Hadir') hadir++;
+          else tidakHadir++;
+        });
+
+        countHadir.textContent = String(hadir);
+        countTidakHadir.textContent = String(tidakHadir);
+
+        if (wishes.length === 0) {
+          const emptyEl = document.createElement('p');
+          emptyEl.className = 'text-center font-body italic text-lg text-sage-deep/60 py-6 border border-dashed border-blush rounded-xl';
+          emptyEl.textContent = 'Belum ada ucapan. Jadilah yang pertama mengirimkan doa dan ucapan terbaik.';
+          wishesList.appendChild(emptyEl);
+          return;
+        }
+
+        wishes.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-xl border border-blush/80 bg-blush-soft/45 px-4 py-3.5';
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-2 flex-wrap mb-1.5';
+
+          const nameEl = document.createElement('p');
+          nameEl.className = 'font-display font-semibold text-base text-sage-dark leading-snug';
+          nameEl.textContent = item.name;
+
+          const badge = document.createElement('span');
+          const isHadir = item.attendance === 'Hadir';
+          badge.className = isHadir
+            ? 'rounded-full bg-sage-dark/15 text-sage-dark font-display text-[10px] tracking-[0.1em] uppercase px-2.5 py-0.5 shrink-0'
+            : 'rounded-full bg-blush/75 text-[#5A3932] font-display text-[10px] tracking-[0.1em] uppercase px-2.5 py-0.5 shrink-0';
+          badge.textContent = isHadir ? 'Hadir' : 'Tidak Hadir';
+
+          header.appendChild(nameEl);
+          header.appendChild(badge);
+
+          const msgEl = document.createElement('p');
+          msgEl.className = 'font-body text-[18px] leading-relaxed text-sage-deep whitespace-pre-line break-words mb-1.5';
+          msgEl.textContent = item.message;
+
+          const timeEl = document.createElement('p');
+          timeEl.className = 'font-display text-[11px] text-sage-deep/55';
+          timeEl.textContent = formatWaktu(item.createdAt);
+
+          card.appendChild(header);
+          card.appendChild(msgEl);
+          if (timeEl.textContent) card.appendChild(timeEl);
+
+          wishesList.appendChild(card);
+        });
+      }
+
+      let feedbackTimer = null;
+      function showFeedback(text, isError) {
+        rsvpFeedback.textContent = text;
+        rsvpFeedback.className = isError
+          ? 'font-body text-base italic text-tatreez-maroon'
+          : 'font-body text-base italic text-sage-dark';
+        clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(() => {
+          rsvpFeedback.classList.add('hidden');
+        }, 4000);
+      }
+
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nameVal = rsvpNameInput.value.trim();
+        const messageVal = rsvpMessageInput.value.trim();
+        const selectedAtt = rsvpForm.querySelector('input[name="attendance"]:checked');
+        const attendanceVal = selectedAtt ? selectedAtt.value : 'Hadir';
+
+        if (!nameVal) {
+          showFeedback('Mohon isi nama Anda terlebih dahulu.', true);
+          rsvpNameInput.focus();
+          return;
+        }
+        if (!messageVal) {
+          showFeedback('Mohon tuliskan ucapan atau doa terlebih dahulu.', true);
+          rsvpMessageInput.focus();
+          return;
+        }
+
+        const wishes = loadWishes();
+        wishes.unshift({
+          id: Date.now(),
+          name: nameVal,
+          attendance: attendanceVal,
+          message: messageVal,
+          createdAt: new Date().toISOString(),
+        });
+
+        saveWishes(wishes);
+        renderWishes();
+        rsvpMessageInput.value = '';
+        showFeedback('Terima kasih atas doa dan konfirmasi Anda.', false);
+      });
+
+      renderWishes();
+    })();
+  </script>
+</body>
+</html>
