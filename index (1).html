@@ -5,6 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Undangan Walimatul 'Ursy — Wafy &amp; Rumaisha</title>
 
+  <!-- Metadata & Open Graph untuk Pratinjau Tautan di WhatsApp / Media Sosial -->
+  <meta
+    name="description"
+    content="Undangan Walimatul 'Ursy Safirulhaq Al Wafy Ma'muli &amp; Ar-Rumaisha Hamnah. Ahad, 31 Januari 2027 pukul 10.00 - 12.00 WIB."
+  />
+  <meta name="theme-color" content="#6A7858" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="Undangan Walimatul 'Ursy — Wafy &amp; Rumaisha" />
+  <meta
+    property="og:description"
+    content="Ahad, 31 Januari 2027 • Pukul 10.00 - 12.00 WIB • Kediaman Mempelai Wanita, Kec. Wilangan, Kab. Nganjuk."
+  />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Undangan Walimatul 'Ursy — Wafy &amp; Rumaisha" />
+  <meta
+    name="twitter:description"
+    content="Ahad, 31 Januari 2027 • Pukul 10.00 - 12.00 WIB • Kediaman Mempelai Wanita, Kab. Nganjuk."
+  />
+
+  <!-- Favicon SVG Inline (Mencegah 404 /favicon.ico di Vercel) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236A7858'/%3E%3Cpath d='M16 5 L27 16 L16 27 L5 16 Z' fill='%23821B22' stroke='%23FAF4EA' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FAF4EA'/%3E%3C/svg%3E"
+  />
+
   <!-- Google Fonts: Aref Ruqaa (Arab Riq'ah), Great Vibes (Nama), Playfair Display & Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,38 +43,40 @@
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            sage: {
-              DEFAULT: '#6A7858',
-              dark: '#566346',
-              deep: '#434E36',
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              sage: {
+                DEFAULT: '#6A7858',
+                dark: '#566346',
+                deep: '#434E36',
+              },
+              blush: {
+                DEFAULT: '#EAC2B8',
+                soft: '#F9F0ED',
+              },
+              terracotta: {
+                DEFAULT: '#C07B6F',
+                dark: '#A46155',
+              },
+              tatreez: {
+                maroon: '#821B22',
+                black: '#1B1B1B',
+                cream: '#FAF4EA',
+              },
             },
-            blush: {
-              DEFAULT: '#EAC2B8',
-              soft: '#F9F0ED',
+            fontFamily: {
+              arabic: ['"Aref Ruqaa"', 'serif'],
+              script: ['"Great Vibes"', 'cursive'],
+              display: ['"Playfair Display"', 'Georgia', 'serif'],
+              body: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             },
-            terracotta: {
-              DEFAULT: '#C07B6F',
-              dark: '#A46155',
-            },
-            tatreez: {
-              maroon: '#821B22',
-              black: '#1B1B1B',
-              cream: '#FAF4EA',
-            },
-          },
-          fontFamily: {
-            arabic: ['"Aref Ruqaa"', 'serif'],
-            script: ['"Great Vibes"', 'cursive'],
-            display: ['"Playfair Display"', 'Georgia', 'serif'],
-            body: ['"Cormorant Garamond"', 'Georgia', 'serif'],
           },
         },
-      },
-    };
+      };
+    }
   </script>
 
   <style>
@@ -100,7 +129,41 @@
       }
     }
 
-    /* Kartu Sampul (Cover Modal) */
+    /* Kartu Sampul (Cover Modal) — CSS inti mandiri agar anti-macet di Vercel */
+    #coverModal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.75s ease;
+    }
+
+    #coverModal.is-closed {
+      opacity: 0;
+      transform: translateY(-28px) scale(1.015);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-scroll-inner {
+      min-height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    @media (min-width: 640px) {
+      .cover-scroll-inner {
+        padding: 24px;
+      }
+    }
+
     .cover-arch-outer {
       background-color: #FFFFFF;
       border-top-left-radius: 50% 108px;
@@ -132,18 +195,18 @@
       }
     }
 
-    /* Transisi Penutupan Cover Modal */
-    #coverModal {
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0.8s ease;
+    /* Jamin tombol Buka Undangan selalu di lapisan teratas & responsif disentuh */
+    #openInvitationBtn {
+      position: relative;
+      z-index: 10;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
-    #coverModal.is-closed {
-      opacity: 0;
-      transform: translateY(-28px) scale(1.015);
-      visibility: hidden;
-      pointer-events: none;
+    #musicControlWrap {
+      z-index: 9000;
     }
 
     /* Animasi Scroll Halus (Fade-in Up) */
@@ -169,16 +232,6 @@
       #coverModal {
         transition: none !important;
       }
-    }
-
-    /* Putaran halus ikon musik saat diputar */
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .spin-slow {
-      animation: spinSlow 6s linear infinite;
     }
 
     /* Scrollbar tipis untuk daftar ucapan */
@@ -218,23 +271,74 @@
       color: #FFFFFF;
     }
   </style>
+
+  <!-- FUNGSI UTAMA BUKA UNDANGAN — DIDEFINISIKAN PALING AWAL AGAR ANTI-GAGAL -->
+  <script>
+    window.__invitationOpened = false;
+
+    window.bukaUndangan = function () {
+      if (window.__invitationOpened) return;
+      window.__invitationOpened = true;
+
+      try {
+        window.scrollTo(0, 0);
+      } catch (e) {}
+
+      var cover = document.getElementById('coverModal');
+      if (cover) {
+        cover.classList.add('is-closed');
+        cover.style.opacity = '0';
+        cover.style.visibility = 'hidden';
+        cover.style.pointerEvents = 'none';
+        cover.style.transform = 'translateY(-28px) scale(1.015)';
+        cover.setAttribute('aria-hidden', 'true');
+        setTimeout(function () {
+          cover.style.display = 'none';
+        }, 800);
+      }
+
+      try {
+        document.documentElement.classList.remove('overflow-hidden');
+        document.body.classList.remove('overflow-hidden');
+        document.body.style.overflow = 'auto';
+      } catch (e) {}
+
+      setTimeout(function () {
+        if (typeof window.__startReveal === 'function') {
+          window.__startReveal();
+        } else {
+          var els = document.querySelectorAll('.reveal');
+          for (var i = 0; i < els.length; i++) {
+            els[i].classList.add('is-visible');
+          }
+        }
+      }, 140);
+
+      try {
+        if (typeof window.__playBgMusic === 'function') {
+          window.__playBgMusic();
+        } else {
+          var audioEl = document.getElementById('bgMusic');
+          if (audioEl && typeof audioEl.play === 'function') {
+            var p = audioEl.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+        }
+      } catch (e) {}
+    };
+  </script>
 </head>
 
 <body class="tatreez-watermark-bg font-body text-sage-deep antialiased overflow-hidden selection:bg-blush/60 selection:text-sage-deep">
 
   <!-- =====================================================================
-       ELEMEN AUDIO MUSIK LATAR
-       ---------------------------------------------------------------------
-       PANDUAN PENGGUNAAN:
-       1. Simpan file MP3 lagu "Midnight Fiction - ILLIT" pada folder "audio"
-          sejajar dengan file index.html ini:
-            ├── index.html
-            └── audio/
-                └── midnight-fiction-illit.mp3
-       2. Atau ganti atribut src="..." di bawah ini dengan tautan (URL)
-          file MP3 langsung dari hosting / cloud storage Anda.
+       ELEMEN AUDIO MUSIK LATAR: MIDNIGHT FICTION - ILLIT
+       Simpan file MP3 pada folder "audio" sejajar dengan file HTML ini:
+         ├── walimah.html (atau index.html)
+         └── audio/
+             └── midnight-fiction-illit.mp3
        ===================================================================== -->
-  <audio id="bgMusic" loop preload="auto">
+  <audio id="bgMusic" loop preload="metadata" playsinline>
     <source src="audio/midnight-fiction-illit.mp3" type="audio/mpeg" />
   </audio>
 
@@ -243,98 +347,101 @@
        ===================================================================== -->
   <div
     id="coverModal"
-    class="fixed inset-0 z-50 tatreez-watermark-bg flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+    class="tatreez-watermark-bg"
     role="dialog"
     aria-modal="true"
-    aria-label="Sampul Undangan Pernikahan Wafy dan Rumaisha"
+    aria-label="Sampul Undangan Walimatul 'Ursy Wafy dan Rumaisha"
   >
-    <div class="cover-arch-outer w-full max-w-[440px] my-auto">
-      <div class="cover-arch-inner px-6 sm:px-9 pt-16 sm:pt-20 pb-10 sm:pb-12 text-center flex flex-col items-center">
+    <div class="cover-scroll-inner">
+      <div class="cover-arch-outer w-full max-w-[440px]">
+        <div class="cover-arch-inner px-6 sm:px-9 pt-16 sm:pt-20 pb-10 sm:pb-12 text-center flex flex-col items-center">
 
-        <!-- Kaligrafi Arab Bismillah (Aref Ruqaa) -->
-        <p class="arabic-text text-[23px] sm:text-[27px] text-sage-dark mb-4 tracking-normal">
-          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-        </p>
+          <!-- Kaligrafi Arab Bismillah (Aref Ruqaa) -->
+          <p class="arabic-text text-[23px] sm:text-[27px] text-sage-dark mb-4 tracking-normal">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </p>
 
-        <!-- Judul Undangan -->
-        <p class="font-display text-[11px] sm:text-xs uppercase tracking-[0.22em] text-terracotta-dark font-medium mb-6 sm:mb-7">
-          Walimatul 'Ursy
-        </p>
+          <!-- Judul Undangan -->
+          <p class="font-display text-[11px] sm:text-xs uppercase tracking-[0.22em] text-terracotta-dark font-medium mb-6 sm:mb-7">
+            Undangan Walimatul 'Ursy
+          </p>
 
-        <!-- Nama Panggilan & Ikon Dua Cincin Minimalis (Bersih tanpa ornamen Tatreez) -->
-        <div class="w-full flex flex-col items-center justify-center mb-6 sm:mb-7">
-          <div class="flex items-center justify-center gap-3 sm:gap-4 flex-wrap">
-            <span class="font-script text-[48px] sm:text-[58px] leading-[1.2] text-sage-dark px-1">
-              Wafy
-            </span>
+          <!-- Nama Panggilan & Ikon Dua Cincin Minimalis -->
+          <div class="w-full flex flex-col items-center justify-center mb-6 sm:mb-7">
+            <div class="flex items-center justify-center gap-3 sm:gap-4 flex-wrap">
+              <span class="font-script text-[48px] sm:text-[58px] leading-[1.2] text-sage-dark px-1">
+                Wafy
+              </span>
 
-            <!-- Ikon Dua Cincin Minimalis Saling Bertaut -->
+              <!-- Ikon Dua Cincin Minimalis Saling Bertaut -->
+              <svg
+                viewBox="0 0 44 26"
+                class="w-10 h-6 sm:w-11 sm:h-7 text-terracotta shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.55"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="16.5" cy="13" r="8.5" />
+                <circle cx="27.5" cy="13" r="8.5" />
+                <path
+                  d="M19.4 5.01 A8.5 8.5 0 0 1 23.86 8.75"
+                  stroke="#FFFFFF"
+                  stroke-width="3.6"
+                />
+                <path d="M19.4 5.01 A8.5 8.5 0 0 1 23.86 8.75" />
+              </svg>
+
+              <span class="font-script text-[48px] sm:text-[58px] leading-[1.2] text-sage-dark px-1">
+                Rumaisha
+              </span>
+            </div>
+          </div>
+
+          <!-- Pemisah Tipis Bermotif Muqass Gaza Minimalis -->
+          <div
+            class="muqass-divider w-full flex justify-center mb-7 sm:mb-8"
+            data-variant="compact"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Badge Kepada Yang Terhormat (Blush Peach #EAC2B8, baca ?to=Nama+Tamu) -->
+          <div class="w-full max-w-[300px] bg-blush rounded-xl px-5 py-4 mb-7 sm:mb-8 border border-terracotta/20">
+            <p class="font-display text-[11px] tracking-[0.14em] uppercase text-[#5A3932] mb-1.5">
+              Kepada Yang Terhormat:
+            </p>
+            <p
+              id="guestNameBadge"
+              class="font-display font-semibold text-lg sm:text-[19px] text-sage-deep break-words leading-snug"
+            >
+              Tamu Undangan
+            </p>
+          </div>
+
+          <!-- Tombol Buka Undangan -->
+          <button
+            id="openInvitationBtn"
+            type="button"
+            onclick="window.bukaUndangan()"
+            class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-sage-dark hover:bg-sage-deep active:scale-[0.98] text-white font-display text-xs sm:text-[13px] tracking-[0.16em] uppercase transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blush focus:ring-offset-2"
+          >
             <svg
-              viewBox="0 0 44 26"
-              class="w-10 h-6 sm:w-11 sm:h-7 text-terracotta shrink-0"
+              viewBox="0 0 24 24"
+              class="w-4 h-4 shrink-0 pointer-events-none"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.55"
+              stroke-width="1.75"
               stroke-linecap="round"
+              stroke-linejoin="round"
               aria-hidden="true"
             >
-              <circle cx="16.5" cy="13" r="8.5" />
-              <circle cx="27.5" cy="13" r="8.5" />
-              <path
-                d="M19.4 5.01 A8.5 8.5 0 0 1 23.86 8.75"
-                stroke="#FFFFFF"
-                stroke-width="3.6"
-              />
-              <path d="M19.4 5.01 A8.5 8.5 0 0 1 23.86 8.75" />
+              <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z" />
+              <path d="m4.5 7 7.5 5.5L19.5 7" />
             </svg>
-
-            <span class="font-script text-[48px] sm:text-[58px] leading-[1.2] text-sage-dark px-1">
-              Rumaisha
-            </span>
-          </div>
+            <span class="pointer-events-none">Buka Undangan</span>
+          </button>
         </div>
-
-        <!-- Pemisah Tipis Bermotif Muqass Gaza Minimalis (1 garis pendek) -->
-        <div
-          class="muqass-divider w-full flex justify-center mb-7 sm:mb-8"
-          data-variant="compact"
-          aria-hidden="true"
-        ></div>
-
-        <!-- Badge Kepada Yang Terhormat (Blush Peach #EAC2B8, baca ?to=Nama+Tamu) -->
-        <div class="w-full max-w-[300px] bg-blush rounded-xl px-5 py-4 mb-7 sm:mb-8 border border-terracotta/20">
-          <p class="font-display text-[11px] tracking-[0.14em] uppercase text-[#5A3932] mb-1.5">
-            Kepada Yang Terhormat:
-          </p>
-          <p
-            id="guestNameBadge"
-            class="font-display font-semibold text-lg sm:text-[19px] text-sage-deep break-words leading-snug"
-          >
-            Tamu Undangan
-          </p>
-        </div>
-
-        <!-- Tombol Buka Undangan -->
-        <button
-          id="openInvitationBtn"
-          type="button"
-          class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-sage-dark hover:bg-sage-deep active:scale-[0.98] text-white font-display text-xs sm:text-[13px] tracking-[0.16em] uppercase transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blush focus:ring-offset-2"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            class="w-4 h-4 shrink-0"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z" />
-            <path d="m4.5 7 7.5 5.5L19.5 7" />
-          </svg>
-          <span>Buka Undangan</span>
-        </button>
       </div>
     </div>
   </div>
@@ -363,7 +470,7 @@
 
           <p class="max-w-[540px] font-body text-[19px] sm:text-[21px] leading-[1.7] text-sage-deep/90">
             Dengan memohon rahmat dan ridha Allah SWT, kami mengundang
-            Bapak/Ibu/Saudara/i untuk hadir pada pernikahan putra putri kami:
+            Bapak/Ibu/Saudara/i untuk hadir pada acara walimatul 'ursy putra putri kami:
           </p>
         </section>
 
@@ -395,7 +502,6 @@
 
         <!-- ===============================================================
              SEGMEN 3 — PROFIL MEMPELAI
-             (Bersih, lapang, tanpa ornamen di dalam kotak nama maupun di sekitar "&")
              =============================================================== -->
         <section id="mempelai" class="reveal">
           <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-7 md:gap-8">
@@ -413,7 +519,7 @@
               </p>
             </div>
 
-            <!-- Simbol Tengah "&" Polos & Elegan Tanpa Ornamen Apa Pun -->
+            <!-- Simbol Tengah "&" Polos & Elegan -->
             <div class="py-1 md:px-2 flex items-center justify-center">
               <span class="font-display italic text-5xl sm:text-6xl leading-none text-terracotta select-none">
                 &amp;
@@ -443,7 +549,7 @@
 
         <!-- ===============================================================
              SEGMEN 4 — HITUNG MUNDUR (COUNTDOWN TIMER)
-             Target: 31 Januari 2027 pukul 08.30 WIB (+07:00)
+             Target: 31 Januari 2027 pukul 10.00 WIB (+07:00)
              =============================================================== -->
         <section id="hitung-mundur" class="reveal flex flex-col items-center">
           <h2 class="font-display font-semibold text-xl sm:text-2xl text-sage-dark tracking-wide mb-7">
@@ -503,7 +609,7 @@
         </div>
 
         <!-- ===============================================================
-             SEGMEN 5 — DETAIL ACARA
+             SEGMEN 5 — DETAIL ACARA (WALIMATUL 'URSY 10.00 - 12.00 WIB)
              =============================================================== -->
         <section id="acara" class="reveal flex flex-col items-center">
           <p class="font-body text-[19px] sm:text-[21px] text-sage-deep/90 mb-7">
@@ -525,7 +631,7 @@
 
           <!-- Waktu -->
           <p class="font-display font-semibold text-lg sm:text-xl text-sage-dark tracking-wide mb-6">
-            Pukul : 08.30 - 12.00 WIB
+            Pukul : 10.00 - 12.00 WIB
           </p>
 
           <!-- Tempat -->
@@ -563,7 +669,7 @@
             </a>
 
             <a
-              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walimatul+%27Ursy+Wafy+%26+Rumaisha&dates=20270131T013000Z/20270131T050000Z&details=Undangan+Walimatul+%27Ursy+Safirulhaq+Al+Wafy+Ma%27muli+%26+Ar-Rumaisha+Hamnah.&location=Dsn.+Dawuhan,+RT.5/RW.3,+Ds.+Mancon,+Kec.+Wilangan,+Kab.+Nganjuk,+Jawa+Timur"
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walimatul+%27Ursy+Wafy+%26+Rumaisha&dates=20270131T030000Z/20270131T050000Z&details=Undangan+Walimatul+%27Ursy+Safirulhaq+Al+Wafy+Ma%27muli+%26+Ar-Rumaisha+Hamnah.&location=Dsn.+Dawuhan,+RT.5/RW.3,+Ds.+Mancon,+Kec.+Wilangan,+Kab.+Nganjuk,+Jawa+Timur"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-display text-xs sm:text-[13px] tracking-[0.12em] uppercase transition-colors duration-300 shadow-sm"
@@ -738,9 +844,8 @@
        ===================================================================== -->
   <div
     id="musicControlWrap"
-    class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5"
+    class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 flex items-center gap-2.5"
   >
-    <!-- Label / Tooltip Judul Lagu -->
     <div
       id="musicTooltip"
       class="bg-white/95 backdrop-blur-sm border border-blush text-sage-dark rounded-full px-3.5 py-1.5 shadow-md font-display text-[11px] sm:text-xs tracking-wide whitespace-nowrap transition-all duration-300"
@@ -748,7 +853,6 @@
       Midnight Fiction - ILLIT
     </div>
 
-    <!-- Tombol Bulat Play / Pause -->
     <button
       id="musicToggleBtn"
       type="button"
@@ -757,22 +861,20 @@
       title="Midnight Fiction - ILLIT"
       class="w-12 h-12 rounded-full bg-sage-dark hover:bg-sage-deep text-white border-2 border-blush shadow-lg flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blush focus:ring-offset-2 shrink-0"
     >
-      <!-- Ikon Play (saat dijeda) -->
       <svg
         id="iconPlay"
         viewBox="0 0 24 24"
-        class="w-5 h-5 translate-x-[1px]"
+        class="w-5 h-5 translate-x-[1px] pointer-events-none"
         fill="currentColor"
         aria-hidden="true"
       >
         <path d="M8 5.5v13l10.5-6.5L8 5.5Z" />
       </svg>
 
-      <!-- Ikon Pause / Disk (saat diputar) -->
       <svg
         id="iconPause"
         viewBox="0 0 24 24"
-        class="w-5 h-5 hidden"
+        class="w-5 h-5 hidden pointer-events-none"
         fill="currentColor"
         aria-hidden="true"
       >
@@ -783,549 +885,556 @@
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT MURNI — INTERAKTIVITAS & KOMPONEN SVG TATREEZ MUQASS
+       JAVASCRIPT MURNI — SETIAP MODUL DIISOLASI AGAR AMAN DI VERCEL
        ===================================================================== -->
   <script>
     (function () {
       'use strict';
 
       /* -------------------------------------------------------------------
-         1. GENERATOR ORNAMEN SVG INLINE: TATREEZ MUQASS (THE SCISSORS) GAZA
-            Gaya tusuk silang (cross-stitch / pixel-grid tajam) menggunakan
-            warna merah tua/maroon (#821B22), hitam/charcoal (#1B1B1B), dan
-            aksen titik putih/krem (#FAF4EA).
-            Dirender langsung dengan path SVG murni agar tajam di semua layar
-            dan 100% kompatibel di semua browser & webview.
+         1. ANIMASI SCROLL HALUS (INTERSECTION OBSERVER + FALLBACK AMAN)
          ------------------------------------------------------------------- */
-      function buildCrossStitchSVG(cols, rows, grid, maxWidthClass) {
-        const cell = 10;
-        const inset = 0.35;
-        const size = cell - inset * 2;
-        const p1 = 1.65;
-        const p2 = cell - p1 * 2;
-
-        let pathK = '';
-        let pathM = '';
-        let pathW = '';
-        let stitchK = '';
-        let stitchM = '';
-        let stitchW = '';
-
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const ch = grid[r][c];
-            if (!ch) continue;
-            const x = c * cell;
-            const y = r * cell;
-            const rectPath = `M${(x + inset).toFixed(2)} ${(y + inset).toFixed(2)}h${size.toFixed(2)}v${size.toFixed(2)}h-${size.toFixed(2)}z`;
-            const crossPath = `M${(x + p1).toFixed(2)} ${(y + p1).toFixed(2)}l${p2.toFixed(2)} ${p2.toFixed(2)}m0 -${p2.toFixed(2)}l-${p2.toFixed(2)} ${p2.toFixed(2)}`;
-
-            if (ch === 'K') {
-              pathK += rectPath;
-              stitchK += crossPath;
-            } else if (ch === 'M') {
-              pathM += rectPath;
-              stitchM += crossPath;
-            } else if (ch === 'W') {
-              pathW += rectPath;
-              stitchW += crossPath;
-            }
-          }
-        }
-
-        return (
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${cols * cell} ${rows * cell}" ` +
-          `class="${maxWidthClass}" shape-rendering="geometricPrecision" aria-hidden="true">` +
-          `<path d="${pathK}" fill="#1B1B1B"/>` +
-          `<path d="${pathM}" fill="#821B22"/>` +
-          `<path d="${pathW}" fill="#FAF4EA"/>` +
-          `<path d="${stitchK}" stroke="#444444" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.52" fill="none"/>` +
-          `<path d="${stitchM}" stroke="#4A0B10" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.48" fill="none"/>` +
-          `<path d="${stitchW}" stroke="#C9BAA5" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.55" fill="none"/>` +
-          `</svg>`
-        );
-      }
-
-      // Motif Muqass Tebal Antar-Segmen (145 x 17 grid, simetris kiri-kanan & atas-bawah)
-      function createBoldMuqassSVG() {
-        const cols = 145;
-        const rows = 17;
-        const grid = Array.from({ length: rows }, () => Array(cols).fill(null));
-
-        // 1. Garis zigzag tebal diagonal (mulai col=4 tengah, berakhir col=140 tengah)
-        for (let c = 4; c <= 140; c++) {
-          const p = c % 16;
-          const sy = p <= 8 ? 12 - p : p - 4; // 4 (puncak) .. 12 (lembah), tengah = 8
-          for (let r = 0; r < rows; r++) {
-            const d = Math.abs(r - sy);
-            if (d === 3) {
-              grid[r][c] = 'K';
-            } else if (d === 1 || d === 2) {
-              grid[r][c] = 'M';
-            } else if (d === 0) {
-              grid[r][c] = c % 2 === 0 ? 'W' : 'M';
-            }
-          }
-        }
-
-        // 2. Ujung runcing simetris kiri & kanan
-        const leftCap = [
-          [3, 2],
-          [2, 1],
-          [1, 0],
-        ];
-        leftCap.forEach(([c, span]) => {
-          for (let d = -span; d <= span; d++) {
-            grid[8 + d][c] = Math.abs(d) === span ? 'K' : 'M';
-          }
-        });
-        const rightCap = [
-          [141, 2],
-          [142, 1],
-          [143, 0],
-        ];
-        rightCap.forEach(([c, span]) => {
-          for (let d = -span; d <= span; d++) {
-            grid[8 + d][c] = Math.abs(d) === span ? 'K' : 'M';
-          }
-        });
-
-        // 3. Motif belah ketupat kecil di lekukan atas (maroon isi, tepi hitam, inti krem)
-        for (let cx = 16; cx <= 128; cx += 16) {
-          const cy = 3;
-          for (let r = cy - 3; r <= cy + 3; r++) {
-            for (let c = cx - 3; c <= cx + 3; c++) {
-              const dist = Math.abs(c - cx) + Math.abs(r - cy);
-              if (dist === 3) grid[r][c] = 'K';
-              else if (dist === 1 || dist === 2) grid[r][c] = 'M';
-              else if (dist === 0) grid[r][c] = 'W';
-            }
-          }
-        }
-
-        // 4. Motif belah ketupat kecil di lekukan bawah (hitam isi, tepi maroon, inti krem)
-        for (let cx = 8; cx <= 136; cx += 16) {
-          const cy = 13;
-          for (let r = cy - 3; r <= cy + 3; r++) {
-            for (let c = cx - 3; c <= cx + 3; c++) {
-              const dist = Math.abs(c - cx) + Math.abs(r - cy);
-              if (dist === 3) grid[r][c] = 'M';
-              else if (dist === 1 || dist === 2) grid[r][c] = 'K';
-              else if (dist === 0) grid[r][c] = 'W';
-            }
-          }
-        }
-
-        return buildCrossStitchSVG(cols, rows, grid, 'w-full max-w-[490px] h-auto block');
-      }
-
-      // Motif Muqass Ringkas Minimalis untuk Halaman Sampul (65 x 11 grid)
-      function createCompactMuqassSVG() {
-        const cols = 65;
-        const rows = 11;
-        const grid = Array.from({ length: rows }, () => Array(cols).fill(null));
-
-        for (let c = 2; c <= 62; c++) {
-          const p = c % 8;
-          const sy = p <= 4 ? 7 - p : p - 1; // 3 (puncak) .. 7 (lembah), tengah = 5
-          grid[sy][c] = 'M';
-          grid[sy - 1][c] = 'K';
-          grid[sy + 1][c] = 'K';
-        }
-        grid[5][1] = 'K';
-        grid[5][63] = 'K';
-
-        // Belah ketupat mikro di lekukan atas
-        for (let cx = 8; cx <= 56; cx += 8) {
-          const cy = 1;
-          for (let r = cy - 1; r <= cy + 1; r++) {
-            for (let c = cx - 1; c <= cx + 1; c++) {
-              const dist = Math.abs(c - cx) + Math.abs(r - cy);
-              if (dist === 1) grid[r][c] = 'K';
-              else if (dist === 0) grid[r][c] = 'M';
-            }
-          }
-        }
-
-        // Belah ketupat mikro di lekukan bawah
-        for (let cx = 4; cx <= 60; cx += 8) {
-          const cy = 9;
-          for (let r = cy - 1; r <= cy + 1; r++) {
-            for (let c = cx - 1; c <= cx + 1; c++) {
-              const dist = Math.abs(c - cx) + Math.abs(r - cy);
-              if (dist === 1) grid[r][c] = 'M';
-              else if (dist === 0) grid[r][c] = 'K';
-            }
-          }
-        }
-
-        return buildCrossStitchSVG(cols, rows, grid, 'w-full max-w-[215px] h-auto block');
-      }
-
-      const boldMarkup = createBoldMuqassSVG();
-      const compactMarkup = createCompactMuqassSVG();
-
-      document.querySelectorAll('.muqass-divider').forEach((el) => {
-        el.innerHTML = el.dataset.variant === 'compact' ? compactMarkup : boldMarkup;
-      });
-
-      /* -------------------------------------------------------------------
-         2. BACA PARAMETER URL (?to=Nama+Tamu) UNTUK BADGE TAMU
-         ------------------------------------------------------------------- */
-      const urlParams = new URLSearchParams(window.location.search);
-      const rawGuest = urlParams.get('to');
-      const guestName = rawGuest && rawGuest.trim() ? rawGuest.trim() : 'Tamu Undangan';
-
-      const guestNameBadge = document.getElementById('guestNameBadge');
-      const rsvpNameInput = document.getElementById('rsvpName');
-      guestNameBadge.textContent = guestName;
-
-      // Isi otomatis kolom nama RSVP jika tamu datang dari tautan khusus ?to=
-      if (rawGuest && rawGuest.trim()) {
-        rsvpNameInput.value = guestName;
-      }
-
-      /* -------------------------------------------------------------------
-         3. MUSIK LATAR & TOMBOL MENGAMBANG (AMAN DARI ERROR FILE BELUM ADA)
-         ------------------------------------------------------------------- */
-      const bgMusic = document.getElementById('bgMusic');
-      const musicToggleBtn = document.getElementById('musicToggleBtn');
-      const musicTooltip = document.getElementById('musicTooltip');
-      const iconPlay = document.getElementById('iconPlay');
-      const iconPause = document.getElementById('iconPause');
-
-      const DEFAULT_SONG_LABEL = 'Midnight Fiction - ILLIT';
-      let isPlaying = false;
-      let audioUnavailable = false;
-      let tooltipTimer = null;
-
-      function updateMusicUI(playing) {
-        isPlaying = playing;
-        musicToggleBtn.setAttribute('aria-pressed', String(playing));
-        if (playing) {
-          iconPlay.classList.add('hidden');
-          iconPause.classList.remove('hidden');
-          musicToggleBtn.classList.add('bg-terracotta', 'hover:bg-terracotta-dark');
-          musicToggleBtn.classList.remove('bg-sage-dark', 'hover:bg-sage-deep');
-        } else {
-          iconPlay.classList.remove('hidden');
-          iconPause.classList.add('hidden');
-          musicToggleBtn.classList.remove('bg-terracotta', 'hover:bg-terracotta-dark');
-          musicToggleBtn.classList.add('bg-sage-dark', 'hover:bg-sage-deep');
-        }
-      }
-
-      function showTempTooltip(text) {
-        musicTooltip.textContent = text;
-        clearTimeout(tooltipTimer);
-        tooltipTimer = setTimeout(() => {
-          musicTooltip.textContent = DEFAULT_SONG_LABEL;
-        }, 3200);
-      }
-
-      const audioSource = bgMusic.querySelector('source');
-      if (audioSource) {
-        audioSource.addEventListener('error', () => {
-          audioUnavailable = true;
-        });
-      }
-      bgMusic.addEventListener('error', () => {
-        audioUnavailable = true;
-        updateMusicUI(false);
-      });
-      bgMusic.addEventListener('play', () => updateMusicUI(true));
-      bgMusic.addEventListener('pause', () => updateMusicUI(false));
-
-      async function playAudioSafely() {
-        try {
-          if (audioUnavailable) {
-            updateMusicUI(false);
-            return;
-          }
-          const playPromise = bgMusic.play();
-          if (playPromise && typeof playPromise.then === 'function') {
-            await playPromise;
-          }
-          updateMusicUI(true);
-        } catch (err) {
-          // Menangani kondisi autoplay diblokir atau file MP3 belum diletakkan pengguna
-          updateMusicUI(false);
-        }
-      }
-
-      async function toggleMusic() {
-        try {
-          if (!isPlaying) {
-            if (audioUnavailable) {
-              showTempTooltip('Letakkan MP3 di audio/midnight-fiction-illit.mp3');
-              return;
-            }
-            const playPromise = bgMusic.play();
-            if (playPromise && typeof playPromise.then === 'function') {
-              await playPromise;
-            }
-            updateMusicUI(true);
-            musicTooltip.textContent = DEFAULT_SONG_LABEL;
-          } else {
-            bgMusic.pause();
-            updateMusicUI(false);
-          }
-        } catch (err) {
-          updateMusicUI(false);
-          showTempTooltip('Letakkan MP3 di audio/midnight-fiction-illit.mp3');
-        }
-      }
-
-      musicToggleBtn.addEventListener('click', toggleMusic);
-
-      /* -------------------------------------------------------------------
-         4. ANIMASI SCROLL HALUS (INTERSECTION OBSERVER)
-         ------------------------------------------------------------------- */
-      let observerInitialized = false;
-
-      function initScrollAnimations() {
+      var observerInitialized = false;
+      window.__startReveal = function () {
         if (observerInitialized) return;
         observerInitialized = true;
 
-        const revealElements = document.querySelectorAll('.reveal');
-        const prefersReduced =
-          window.matchMedia &&
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var revealElements = document.querySelectorAll('.reveal');
+        var prefersReduced = false;
+        try {
+          prefersReduced =
+            window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        } catch (e) {}
+
+        function showAll() {
+          for (var i = 0; i < revealElements.length; i++) {
+            revealElements[i].classList.add('is-visible');
+          }
+        }
 
         if (prefersReduced || !('IntersectionObserver' in window)) {
-          revealElements.forEach((el) => el.classList.add('is-visible'));
+          showAll();
           return;
         }
 
-        const observer = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                obs.unobserve(entry.target);
+        try {
+          var observer = new IntersectionObserver(
+            function (entries, obs) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+          );
+
+          for (var j = 0; j < revealElements.length; j++) {
+            observer.observe(revealElements[j]);
+          }
+
+          if (revealElements[0]) revealElements[0].classList.add('is-visible');
+          if (revealElements[1]) revealElements[1].classList.add('is-visible');
+        } catch (e) {
+          showAll();
+        }
+      };
+
+      /* -------------------------------------------------------------------
+         2. GENERATOR ORNAMEN SVG TATREEZ MUQASS (GAZA)
+         ------------------------------------------------------------------- */
+      try {
+        var createGrid = function (cols, rows) {
+          var arr = [];
+          for (var r = 0; r < rows; r++) {
+            var row = [];
+            for (var c = 0; c < cols; c++) row.push(null);
+            arr.push(row);
+          }
+          return arr;
+        };
+
+        var buildCrossStitchSVG = function (cols, rows, grid, maxWidthClass) {
+          var cell = 10;
+          var inset = 0.35;
+          var size = cell - inset * 2;
+          var p1 = 1.65;
+          var p2 = cell - p1 * 2;
+
+          var pathK = '';
+          var pathM = '';
+          var pathW = '';
+          var stitchK = '';
+          var stitchM = '';
+          var stitchW = '';
+
+          for (var r = 0; r < rows; r++) {
+            for (var c = 0; c < cols; c++) {
+              var ch = grid[r][c];
+              if (!ch) continue;
+              var x = c * cell;
+              var y = r * cell;
+              var rectPath = 'M' + (x + inset).toFixed(2) + ' ' + (y + inset).toFixed(2) + 'h' + size.toFixed(2) + 'v' + size.toFixed(2) + 'h-' + size.toFixed(2) + 'z';
+              var crossPath = 'M' + (x + p1).toFixed(2) + ' ' + (y + p1).toFixed(2) + 'l' + p2.toFixed(2) + ' ' + p2.toFixed(2) + 'm0 -' + p2.toFixed(2) + 'l-' + p2.toFixed(2) + ' ' + p2.toFixed(2);
+
+              if (ch === 'K') {
+                pathK += rectPath;
+                stitchK += crossPath;
+              } else if (ch === 'M') {
+                pathM += rectPath;
+                stitchM += crossPath;
+              } else if (ch === 'W') {
+                pathW += rectPath;
+                stitchW += crossPath;
               }
-            });
-          },
-          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-        );
+            }
+          }
 
-        revealElements.forEach((el) => observer.observe(el));
-      }
+          return (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (cols * cell) + ' ' + (rows * cell) + '" ' +
+            'class="' + maxWidthClass + '" shape-rendering="geometricPrecision" aria-hidden="true">' +
+            '<path d="' + pathK + '" fill="#1B1B1B"/>' +
+            '<path d="' + pathM + '" fill="#821B22"/>' +
+            '<path d="' + pathW + '" fill="#FAF4EA"/>' +
+            '<path d="' + stitchK + '" stroke="#444444" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.52" fill="none"/>' +
+            '<path d="' + stitchM + '" stroke="#4A0B10" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.48" fill="none"/>' +
+            '<path d="' + stitchW + '" stroke="#C9BAA5" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.55" fill="none"/>' +
+            '</svg>'
+          );
+        };
 
-      /* -------------------------------------------------------------------
-         5. TUTUP HALAMAN SAMPUL & PUTAR MUSIK
-         ------------------------------------------------------------------- */
-      const coverModal = document.getElementById('coverModal');
-      const openInvitationBtn = document.getElementById('openInvitationBtn');
+        var createBoldMuqassSVG = function () {
+          var cols = 145;
+          var rows = 17;
+          var grid = createGrid(cols, rows);
+          var c, r, p, sy, d, cx, cy, dist;
 
-      openInvitationBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-        coverModal.classList.add('is-closed');
-        document.body.classList.remove('overflow-hidden');
+          for (c = 4; c <= 140; c++) {
+            p = c % 16;
+            sy = p <= 8 ? 12 - p : p - 4;
+            for (r = 0; r < rows; r++) {
+              d = Math.abs(r - sy);
+              if (d === 3) grid[r][c] = 'K';
+              else if (d === 1 || d === 2) grid[r][c] = 'M';
+              else if (d === 0) grid[r][c] = c % 2 === 0 ? 'W' : 'M';
+            }
+          }
 
-        // Mulai animasi reveal setelah sampul dibuka
-        setTimeout(() => {
-          initScrollAnimations();
-        }, 180);
-
-        // Langsung putar musik latar dengan penanganan error ringan
-        playAudioSafely();
-      });
-
-      /* -------------------------------------------------------------------
-         6. HITUNG MUNDUR REAL-TIME (31 JANUARI 2027 PUKUL 08.30 WIB)
-         ------------------------------------------------------------------- */
-      const targetTime = new Date('2027-01-31T08:30:00+07:00').getTime();
-      const cdDays = document.getElementById('cdDays');
-      const cdHours = document.getElementById('cdHours');
-      const cdMinutes = document.getElementById('cdMinutes');
-      const cdSeconds = document.getElementById('cdSeconds');
-      const countdownNote = document.getElementById('countdownNote');
-
-      function pad2(num) {
-        return String(num).padStart(2, '0');
-      }
-
-      function updateCountdown() {
-        const now = Date.now();
-        const diff = targetTime - now;
-
-        if (diff <= 0) {
-          cdDays.textContent = '00';
-          cdHours.textContent = '00';
-          cdMinutes.textContent = '00';
-          cdSeconds.textContent = '00';
-          countdownNote.classList.remove('hidden');
-          return;
-        }
-
-        const totalSeconds = Math.floor(diff / 1000);
-        const days = Math.floor(totalSeconds / 86400);
-        const hours = Math.floor((totalSeconds % 86400) / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
-
-        cdDays.textContent = days >= 100 ? String(days) : pad2(days);
-        cdHours.textContent = pad2(hours);
-        cdMinutes.textContent = pad2(minutes);
-        cdSeconds.textContent = pad2(seconds);
-      }
-
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-
-      /* -------------------------------------------------------------------
-         7. BUKU TAMU / UCAPAN & RSVP (FRONTEND localStorage)
-         ------------------------------------------------------------------- */
-      const STORAGE_KEY = 'wafy_rumaisha_rsvp_v1';
-      const rsvpForm = document.getElementById('rsvpForm');
-      const rsvpMessageInput = document.getElementById('rsvpMessage');
-      const rsvpFeedback = document.getElementById('rsvpFeedback');
-      const wishesList = document.getElementById('wishesList');
-      const countHadir = document.getElementById('countHadir');
-      const countTidakHadir = document.getElementById('countTidakHadir');
-
-      function loadWishes() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return [];
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (err) {
-          return [];
-        }
-      }
-
-      function saveWishes(wishes) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
-        } catch (err) {
-          // Abaikan jika penyimpanan browser penuh / diblokir mode privat
-        }
-      }
-
-      function formatWaktu(isoString) {
-        try {
-          const d = new Date(isoString);
-          return d.toLocaleDateString('id-ID', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
+          [[3, 2], [2, 1], [1, 0]].forEach(function (pair) {
+            var cc = pair[0], span = pair[1];
+            for (var dd = -span; dd <= span; dd++) {
+              grid[8 + dd][cc] = Math.abs(dd) === span ? 'K' : 'M';
+            }
           });
-        } catch (err) {
-          return '';
+          [[141, 2], [142, 1], [143, 0]].forEach(function (pair) {
+            var cc = pair[0], span = pair[1];
+            for (var dd = -span; dd <= span; dd++) {
+              grid[8 + dd][cc] = Math.abs(dd) === span ? 'K' : 'M';
+            }
+          });
+
+          for (cx = 16; cx <= 128; cx += 16) {
+            cy = 3;
+            for (r = cy - 3; r <= cy + 3; r++) {
+              for (c = cx - 3; c <= cx + 3; c++) {
+                dist = Math.abs(c - cx) + Math.abs(r - cy);
+                if (dist === 3) grid[r][c] = 'K';
+                else if (dist === 1 || dist === 2) grid[r][c] = 'M';
+                else if (dist === 0) grid[r][c] = 'W';
+              }
+            }
+          }
+
+          for (cx = 8; cx <= 136; cx += 16) {
+            cy = 13;
+            for (r = cy - 3; r <= cy + 3; r++) {
+              for (c = cx - 3; c <= cx + 3; c++) {
+                dist = Math.abs(c - cx) + Math.abs(r - cy);
+                if (dist === 3) grid[r][c] = 'M';
+                else if (dist === 1 || dist === 2) grid[r][c] = 'K';
+                else if (dist === 0) grid[r][c] = 'W';
+              }
+            }
+          }
+
+          return buildCrossStitchSVG(cols, rows, grid, 'w-full max-w-[490px] h-auto block');
+        };
+
+        var createCompactMuqassSVG = function () {
+          var cols = 65;
+          var rows = 11;
+          var grid = createGrid(cols, rows);
+          var c, r, p, sy, cx, cy, dist;
+
+          for (c = 2; c <= 62; c++) {
+            p = c % 8;
+            sy = p <= 4 ? 7 - p : p - 1;
+            grid[sy][c] = 'M';
+            grid[sy - 1][c] = 'K';
+            grid[sy + 1][c] = 'K';
+          }
+          grid[5][1] = 'K';
+          grid[5][63] = 'K';
+
+          for (cx = 8; cx <= 56; cx += 8) {
+            cy = 1;
+            for (r = cy - 1; r <= cy + 1; r++) {
+              for (c = cx - 1; c <= cx + 1; c++) {
+                dist = Math.abs(c - cx) + Math.abs(r - cy);
+                if (dist === 1) grid[r][c] = 'K';
+                else if (dist === 0) grid[r][c] = 'M';
+              }
+            }
+          }
+
+          for (cx = 4; cx <= 60; cx += 8) {
+            cy = 9;
+            for (r = cy - 1; r <= cy + 1; r++) {
+              for (c = cx - 1; c <= cx + 1; c++) {
+                dist = Math.abs(c - cx) + Math.abs(r - cy);
+                if (dist === 1) grid[r][c] = 'M';
+                else if (dist === 0) grid[r][c] = 'K';
+              }
+            }
+          }
+
+          return buildCrossStitchSVG(cols, rows, grid, 'w-full max-w-[215px] h-auto block');
+        };
+
+        var boldMarkup = createBoldMuqassSVG();
+        var compactMarkup = createCompactMuqassSVG();
+        var dividers = document.querySelectorAll('.muqass-divider');
+        for (var i = 0; i < dividers.length; i++) {
+          dividers[i].innerHTML = dividers[i].getAttribute('data-variant') === 'compact' ? compactMarkup : boldMarkup;
         }
-      }
+      } catch (e) {}
 
-      function renderWishes() {
-        const wishes = loadWishes();
-        let hadir = 0;
-        let tidakHadir = 0;
+      /* -------------------------------------------------------------------
+         3. BACA PARAMETER URL (?to=Nama+Tamu) UNTUK BADGE TAMU & JUDUL TAB
+         ------------------------------------------------------------------- */
+      try {
+        var urlParams = new URLSearchParams(window.location.search);
+        var rawGuest = urlParams.get('to');
+        var guestName = rawGuest && rawGuest.trim() ? rawGuest.trim() : 'Tamu Undangan';
 
-        wishesList.innerHTML = '';
+        var guestNameBadge = document.getElementById('guestNameBadge');
+        var rsvpNameEl = document.getElementById('rsvpName');
+        if (guestNameBadge) guestNameBadge.textContent = guestName;
+        if (rawGuest && rawGuest.trim()) {
+          if (rsvpNameEl) rsvpNameEl.value = guestName;
+          document.title = 'Kepada ' + guestName + " — Undangan Walimatul 'Ursy Wafy & Rumaisha";
+        }
+      } catch (e) {}
 
-        wishes.forEach((item) => {
-          if (item.attendance === 'Hadir') hadir++;
-          else tidakHadir++;
+      /* -------------------------------------------------------------------
+         4. MUSIK LATAR: MIDNIGHT FICTION - ILLIT
+         ------------------------------------------------------------------- */
+      try {
+        var bgMusic = document.getElementById('bgMusic');
+        var musicToggleBtn = document.getElementById('musicToggleBtn');
+        var musicTooltip = document.getElementById('musicTooltip');
+        var iconPlay = document.getElementById('iconPlay');
+        var iconPause = document.getElementById('iconPause');
+
+        var DEFAULT_SONG_LABEL = 'Midnight Fiction - ILLIT';
+        var MISSING_MP3_LABEL = 'Letakkan MP3 di audio/midnight-fiction-illit.mp3';
+        var isPlaying = false;
+        var audioUnavailable = false;
+        var tooltipTimer = null;
+
+        var updateMusicUI = function (playing) {
+          isPlaying = playing;
+          if (!musicToggleBtn) return;
+          musicToggleBtn.setAttribute('aria-pressed', String(playing));
+          if (playing) {
+            if (iconPlay) iconPlay.classList.add('hidden');
+            if (iconPause) iconPause.classList.remove('hidden');
+            musicToggleBtn.classList.add('bg-terracotta', 'hover:bg-terracotta-dark');
+            musicToggleBtn.classList.remove('bg-sage-dark', 'hover:bg-sage-deep');
+          } else {
+            if (iconPlay) iconPlay.classList.remove('hidden');
+            if (iconPause) iconPause.classList.add('hidden');
+            musicToggleBtn.classList.remove('bg-terracotta', 'hover:bg-terracotta-dark');
+            musicToggleBtn.classList.add('bg-sage-dark', 'hover:bg-sage-deep');
+          }
+        };
+
+        var showTempTooltip = function (text) {
+          if (!musicTooltip) return;
+          musicTooltip.textContent = text;
+          clearTimeout(tooltipTimer);
+          tooltipTimer = setTimeout(function () {
+            musicTooltip.textContent = DEFAULT_SONG_LABEL;
+          }, 3200);
+        };
+
+        if (bgMusic) {
+          var audioSource = bgMusic.querySelector('source');
+          if (audioSource) {
+            audioSource.addEventListener('error', function () {
+              audioUnavailable = true;
+            });
+          }
+          bgMusic.addEventListener('error', function () {
+            audioUnavailable = true;
+            updateMusicUI(false);
+          });
+          bgMusic.addEventListener('play', function () { updateMusicUI(true); });
+          bgMusic.addEventListener('pause', function () { updateMusicUI(false); });
+        }
+
+        window.__playBgMusic = function () {
+          try {
+            if (!bgMusic || audioUnavailable) {
+              updateMusicUI(false);
+              return;
+            }
+            var playPromise = bgMusic.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+              playPromise
+                .then(function () { updateMusicUI(true); })
+                .catch(function () { updateMusicUI(false); });
+            } else {
+              updateMusicUI(true);
+            }
+          } catch (e) {
+            updateMusicUI(false);
+          }
+        };
+
+        if (musicToggleBtn) {
+          musicToggleBtn.addEventListener('click', function () {
+            try {
+              if (!isPlaying) {
+                if (!bgMusic || audioUnavailable) {
+                  showTempTooltip(MISSING_MP3_LABEL);
+                  return;
+                }
+                var playPromise = bgMusic.play();
+                if (playPromise && typeof playPromise.then === 'function') {
+                  playPromise
+                    .then(function () {
+                      updateMusicUI(true);
+                      if (musicTooltip) musicTooltip.textContent = DEFAULT_SONG_LABEL;
+                    })
+                    .catch(function () {
+                      updateMusicUI(false);
+                      showTempTooltip(MISSING_MP3_LABEL);
+                    });
+                } else {
+                  updateMusicUI(true);
+                }
+              } else {
+                bgMusic.pause();
+                updateMusicUI(false);
+              }
+            } catch (e) {
+              updateMusicUI(false);
+              showTempTooltip(MISSING_MP3_LABEL);
+            }
+          });
+        }
+      } catch (e) {}
+
+      /* -------------------------------------------------------------------
+         5. HITUNG MUNDUR REAL-TIME (31 JANUARI 2027 PUKUL 10.00 WIB)
+         ------------------------------------------------------------------- */
+      try {
+        var targetTime = new Date('2027-01-31T10:00:00+07:00').getTime();
+        var cdDays = document.getElementById('cdDays');
+        var cdHours = document.getElementById('cdHours');
+        var cdMinutes = document.getElementById('cdMinutes');
+        var cdSeconds = document.getElementById('cdSeconds');
+        var countdownNote = document.getElementById('countdownNote');
+
+        var pad2 = function (num) {
+          return String(num).length < 2 ? '0' + num : String(num);
+        };
+
+        var updateCountdown = function () {
+          var diff = targetTime - Date.now();
+          if (diff <= 0) {
+            cdDays.textContent = '00';
+            cdHours.textContent = '00';
+            cdMinutes.textContent = '00';
+            cdSeconds.textContent = '00';
+            if (countdownNote) countdownNote.classList.remove('hidden');
+            return;
+          }
+
+          var totalSeconds = Math.floor(diff / 1000);
+          var days = Math.floor(totalSeconds / 86400);
+          var hours = Math.floor((totalSeconds % 86400) / 3600);
+          var minutes = Math.floor((totalSeconds % 3600) / 60);
+          var seconds = totalSeconds % 60;
+
+          cdDays.textContent = days >= 100 ? String(days) : pad2(days);
+          cdHours.textContent = pad2(hours);
+          cdMinutes.textContent = pad2(minutes);
+          cdSeconds.textContent = pad2(seconds);
+        };
+
+        if (cdDays && cdHours && cdMinutes && cdSeconds) {
+          updateCountdown();
+          setInterval(updateCountdown, 1000);
+        }
+      } catch (e) {}
+
+      /* -------------------------------------------------------------------
+         6. BUKU TAMU / UCAPAN & RSVP (FRONTEND localStorage)
+         ------------------------------------------------------------------- */
+      try {
+        var STORAGE_KEY = 'wafy_rumaisha_walimah_rsvp_v1';
+        var rsvpForm = document.getElementById('rsvpForm');
+        var rsvpNameInput = document.getElementById('rsvpName');
+        var rsvpMessageInput = document.getElementById('rsvpMessage');
+        var rsvpFeedback = document.getElementById('rsvpFeedback');
+        var wishesList = document.getElementById('wishesList');
+        var countHadir = document.getElementById('countHadir');
+        var countTidakHadir = document.getElementById('countTidakHadir');
+
+        var loadWishes = function () {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (err) {
+            return [];
+          }
+        };
+
+        var saveWishes = function (wishes) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+          } catch (err) {}
+        };
+
+        var formatWaktu = function (isoString) {
+          try {
+            var d = new Date(isoString);
+            return d.toLocaleDateString('id-ID', {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
+            });
+          } catch (err) {
+            return '';
+          }
+        };
+
+        var renderWishes = function () {
+          var wishes = loadWishes();
+          var hadir = 0;
+          var tidakHadir = 0;
+
+          wishesList.innerHTML = '';
+
+          wishes.forEach(function (item) {
+            if (item.attendance === 'Hadir') hadir++;
+            else tidakHadir++;
+          });
+
+          countHadir.textContent = String(hadir);
+          countTidakHadir.textContent = String(tidakHadir);
+
+          if (wishes.length === 0) {
+            var emptyEl = document.createElement('p');
+            emptyEl.className = 'text-center font-body italic text-lg text-sage-deep/60 py-6 border border-dashed border-blush rounded-xl';
+            emptyEl.textContent = 'Belum ada ucapan. Jadilah yang pertama mengirimkan doa dan ucapan terbaik.';
+            wishesList.appendChild(emptyEl);
+            return;
+          }
+
+          wishes.forEach(function (item) {
+            var card = document.createElement('div');
+            card.className = 'rounded-xl border border-blush/80 bg-blush-soft/45 px-4 py-3.5';
+
+            var header = document.createElement('div');
+            header.className = 'flex items-center justify-between gap-2 flex-wrap mb-1.5';
+
+            var nameEl = document.createElement('p');
+            nameEl.className = 'font-display font-semibold text-base text-sage-dark leading-snug';
+            nameEl.textContent = item.name;
+
+            var badge = document.createElement('span');
+            var isHadir = item.attendance === 'Hadir';
+            badge.className = isHadir
+              ? 'rounded-full bg-sage-dark/15 text-sage-dark font-display text-[10px] tracking-[0.1em] uppercase px-2.5 py-0.5 shrink-0'
+              : 'rounded-full bg-blush/75 text-[#5A3932] font-display text-[10px] tracking-[0.1em] uppercase px-2.5 py-0.5 shrink-0';
+            badge.textContent = isHadir ? 'Hadir' : 'Tidak Hadir';
+
+            header.appendChild(nameEl);
+            header.appendChild(badge);
+
+            var msgEl = document.createElement('p');
+            msgEl.className = 'font-body text-[18px] leading-relaxed text-sage-deep whitespace-pre-line break-words mb-1.5';
+            msgEl.textContent = item.message;
+
+            var timeEl = document.createElement('p');
+            timeEl.className = 'font-display text-[11px] text-sage-deep/55';
+            timeEl.textContent = formatWaktu(item.createdAt);
+
+            card.appendChild(header);
+            card.appendChild(msgEl);
+            if (timeEl.textContent) card.appendChild(timeEl);
+
+            wishesList.appendChild(card);
+          });
+        };
+
+        var feedbackTimer = null;
+        var showFeedback = function (text, isError) {
+          rsvpFeedback.textContent = text;
+          rsvpFeedback.className = isError
+            ? 'font-body text-base italic text-tatreez-maroon'
+            : 'font-body text-base italic text-sage-dark';
+          clearTimeout(feedbackTimer);
+          feedbackTimer = setTimeout(function () {
+            rsvpFeedback.classList.add('hidden');
+          }, 4000);
+        };
+
+        rsvpForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          var nameVal = rsvpNameInput.value.trim();
+          var messageVal = rsvpMessageInput.value.trim();
+          var selectedAtt = rsvpForm.querySelector('input[name="attendance"]:checked');
+          var attendanceVal = selectedAtt ? selectedAtt.value : 'Hadir';
+
+          if (!nameVal) {
+            showFeedback('Mohon isi nama Anda terlebih dahulu.', true);
+            rsvpNameInput.focus();
+            return;
+          }
+          if (!messageVal) {
+            showFeedback('Mohon tuliskan ucapan atau doa terlebih dahulu.', true);
+            rsvpMessageInput.focus();
+            return;
+          }
+
+          var wishes = loadWishes();
+          wishes.unshift({
+            id: Date.now(),
+            name: nameVal,
+            attendance: attendanceVal,
+            message: messageVal,
+            createdAt: new Date().toISOString(),
+          });
+
+          saveWishes(wishes);
+          renderWishes();
+          rsvpMessageInput.value = '';
+          showFeedback('Terima kasih atas doa dan konfirmasi Anda.', false);
         });
 
-        countHadir.textContent = String(hadir);
-        countTidakHadir.textContent = String(tidakHadir);
-
-        if (wishes.length === 0) {
-          const emptyEl = document.createElement('p');
-          emptyEl.className = 'text-center font-body italic text-lg text-sage-deep/60 py-6 border border-dashed border-blush rounded-xl';
-          emptyEl.textContent = 'Belum ada ucapan. Jadilah yang pertama mengirimkan doa dan ucapan terbaik.';
-          wishesList.appendChild(emptyEl);
-          return;
-        }
-
-        wishes.forEach((item) => {
-          const card = document.createElement('div');
-          card.className = 'rounded-xl border border-blush/80 bg-blush-soft/45 px-4 py-3.5';
-
-          const header = document.createElement('div');
-          header.className = 'flex items-center justify-between gap-2 flex-wrap mb-1.5';
-
-          const nameEl = document.createElement('p');
-          nameEl.className = 'font-display font-semibold text-base text-sage-dark leading-snug';
-          nameEl.textContent = item.name;
-
-          const badge = document.createElement('span');
-          const isHadir = item.attendance === 'Hadir';
-          badge.className = isHadir
-            ? 'rounded-full bg-sage-dark/15 text-sage-dark font-display text-[10px] tracking-[0.1em] uppercase px-2.5 py-0.5 shrink-0'
-            : 'rounded-full bg-blush/75 text-[#5A3932] font-display text-[10px] tracking-[0.1em] uppercase px-2.5 py-0.5 shrink-0';
-          badge.textContent = isHadir ? 'Hadir' : 'Tidak Hadir';
-
-          header.appendChild(nameEl);
-          header.appendChild(badge);
-
-          const msgEl = document.createElement('p');
-          msgEl.className = 'font-body text-[18px] leading-relaxed text-sage-deep whitespace-pre-line break-words mb-1.5';
-          msgEl.textContent = item.message;
-
-          const timeEl = document.createElement('p');
-          timeEl.className = 'font-display text-[11px] text-sage-deep/55';
-          timeEl.textContent = formatWaktu(item.createdAt);
-
-          card.appendChild(header);
-          card.appendChild(msgEl);
-          if (timeEl.textContent) card.appendChild(timeEl);
-
-          wishesList.appendChild(card);
-        });
-      }
-
-      let feedbackTimer = null;
-      function showFeedback(text, isError) {
-        rsvpFeedback.textContent = text;
-        rsvpFeedback.className = isError
-          ? 'font-body text-base italic text-tatreez-maroon'
-          : 'font-body text-base italic text-sage-dark';
-        clearTimeout(feedbackTimer);
-        feedbackTimer = setTimeout(() => {
-          rsvpFeedback.classList.add('hidden');
-        }, 4000);
-      }
-
-      rsvpForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const nameVal = rsvpNameInput.value.trim();
-        const messageVal = rsvpMessageInput.value.trim();
-        const selectedAtt = rsvpForm.querySelector('input[name="attendance"]:checked');
-        const attendanceVal = selectedAtt ? selectedAtt.value : 'Hadir';
-
-        if (!nameVal) {
-          showFeedback('Mohon isi nama Anda terlebih dahulu.', true);
-          rsvpNameInput.focus();
-          return;
-        }
-        if (!messageVal) {
-          showFeedback('Mohon tuliskan ucapan atau doa terlebih dahulu.', true);
-          rsvpMessageInput.focus();
-          return;
-        }
-
-        const wishes = loadWishes();
-        wishes.unshift({
-          id: Date.now(),
-          name: nameVal,
-          attendance: attendanceVal,
-          message: messageVal,
-          createdAt: new Date().toISOString(),
-        });
-
-        saveWishes(wishes);
         renderWishes();
-        rsvpMessageInput.value = '';
-        showFeedback('Terima kasih atas doa dan konfirmasi Anda.', false);
-      });
-
-      renderWishes();
+      } catch (e) {}
     })();
   </script>
 </body>
